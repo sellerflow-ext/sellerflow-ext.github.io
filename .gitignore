@@ -1,0 +1,5 @@
+.wrangler/
+.vercel/
+wrangler.*
+.DS_Store
+Thumbs.db
