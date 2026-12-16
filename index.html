@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07080a">
+  <title>SellerFlow — локальное расширение для продавцов Playerok</title>
+  <meta name="description" content="100% локальное браузерное расширение для продавцов Playerok: аналитика чистой прибыли, автовыдача 24/7, склад ключей, автоподнятие лотов, быстрые шаблоны чата и темы Liquid Glass.">
+
+  <!-- Open Graph для предпросмотра в Telegram / YouTube / соцсетях -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SellerFlow — комбайн для продавцов Playerok">
+  <meta property="og:description" content="Аналитика чистой прибыли, автовыдача 24/7, склад ключей и автоподнятие. 100% локально в браузере — ваши куки и токены никогда не покидают ПК.">
+  <meta property="og:image" content="assets/icon.png">
+
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Фоновые световые слои Liquid Glass -->
+  <div class="bg-ambient" aria-hidden="true">
+    <span class="ambient-orb ambient-orb--violet"></span>
+    <span class="ambient-orb ambient-orb--cyan"></span>
+    <span class="ambient-orb ambient-orb--magenta"></span>
+    <span class="ambient-grid"></span>
+  </div>
+
+  <!-- Навигация -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="SellerFlow — на главную">
+        <img src="assets/icon.png" alt="Логотип SellerFlow" class="brand-logo" width="34" height="34">
+        <span class="brand-name">SellerFlow</span>
+        <span class="brand-version">v1.1.0</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Навигация по странице">
+        <a href="#security">Безопасность</a>
+        <a href="#features">Функции</a>
+        <a href="#demo">Песочница</a>
+        <a href="#pricing">Free и Pro</a>
+        <a href="#install">Установка</a>
+        <a href="#quickstart">Быстрый старт</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#install" class="btn btn--sm btn--primary">Установить</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero section">
+      <!-- Деликатный новогодний снег только на первом экране -->
+      <canvas class="hero-snow" data-hero-snow aria-hidden="true"></canvas>
+
+      <div class="container hero-inner">
+        <div class="hero-badge glass-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>100% локально в браузере · Расширение для Playerok</span>
+        </div>
+
+        <h1 class="hero-title">
+          Автоматизация и чистая прибыль<br>
+          для продавцов <span class="text-gradient">Playerok</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Аналитика реального дохода с учётом комиссий, быстрые шаблоны чата, автовыдача 24/7,
+          склад ключей и автоподнятие лотов. Всё работает прямо в вашем браузере — без облаков
+          и передачи данных сессии на сторонние серверы.
+        </p>
+
+        <!-- Основные кнопки загрузки -->
+        <div class="hero-cta">
+          <a
+            href="downloads/sellerflow-chrome-v1.1.0.zip"
+            download="sellerflow-chrome-v1.1.0.zip"
+            class="btn btn--primary btn--lg"
+            data-open-modal="chrome-install"
+          >
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span class="btn-stack">
+              <span class="btn-main-label">Скачать для Chrome / Яндекс / Edge / Opera</span>
+              <span class="btn-sub-label">ZIP · v1.1.0 · инструкция на 3 шага</span>
+            </span>
+          </a>
+
+          <a
+            href="https://addons.mozilla.org/addon/sellerflow/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--glass btn--lg"
+            data-firefox-link
+          >
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M15.5 8.5c-1.5-1.5-4.5-1.2-5.8.7-1.1 1.6-.7 4 1 5.1 1.7 1.1 4.1.6 5.1-1.1"/>
+              <path d="M12 3c2.5 1 4 3 4 5.5"/>
+            </svg>
+            <span class="btn-stack">
+              <span class="btn-main-label">Firefox (Mozilla AMO)</span>
+              <span class="btn-sub-label">Официальный каталог · установка в 1 клик</span>
+            </span>
+          </a>
+        </div>
+
+        <!-- Удобный блок для посетителей с телефона (YouTube Shorts) -->
+        <div class="mobile-handoff glass-card">
+          <div class="mobile-handoff__text">
+            <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="7" y="2" width="10" height="20" rx="2"/>
+              <line x1="11" y1="18" x2="13" y2="18"/>
+            </svg>
+            <span>Открыли сайт с телефона? Скопируйте ссылку и отправьте себе на ПК в Избранное.</span>
+          </div>
+          <button type="button" class="btn btn--outline btn--sm" data-copy-link>
+            <svg class="btn-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <span>Скопировать ссылку для ПК</span>
+          </button>
+        </div>
+
+        <!-- Ключевые факты -->
+        <ul class="trust-strip" aria-label="Ключевые преимущества">
+          <li class="trust-item">
+            <strong class="mono">0 ₽</strong>
+            <span>базовая версия навсегда</span>
+          </li>
+          <li class="trust-item">
+            <strong class="mono">7 дней</strong>
+            <span>Pro-триал без привязки карты</span>
+          </li>
+          <li class="trust-item">
+            <strong class="mono">100%</strong>
+            <span>локальная работа в браузере</span>
+          </li>
+          <li class="trust-item">
+            <strong class="mono">v1.1.0</strong>
+            <span>лёгкий код без тормозов</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- БЛОК БЕЗОПАСНОСТИ -->
+    <section id="security" class="section">
+      <div class="container">
+        <div class="security-banner glass-card glass-card--accent">
+          <div class="security-banner__head">
+            <div class="icon-badge icon-badge--shield" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <polyline points="9 12 11 14 15 10"/>
+              </svg>
+            </div>
+            <div>
+              <span class="eyebrow">Главный принцип безопасности</span>
+              <h2 class="section-title section-title--left">Ваши куки и токены никогда не покидают устройство</h2>
+            </div>
+          </div>
+
+          <p class="security-banner__lead">
+            В отличие от облачных ботов, которым нужно отдавать куки или доступ к аккаунту,
+            <strong>SellerFlow работает полностью локально внутри вашего браузера</strong>.
+            Запросы к Playerok идут напрямую с вашего ПК через вашу же активную сессию.
+          </p>
+
+          <div class="security-grid">
+            <article class="security-point">
+              <h3>Никаких сторонних серверов</h3>
+              <p>Пароли, куки, токены авторизации, база клиентов и склад ключей хранятся только локально в вашем браузере.</p>
+            </article>
+            <article class="security-point">
+              <h3>Прямая работа через Direct API</h3>
+              <p>Автовыдача и уведомления работают в фоне с вашего IP-адреса — без подозрительных входов из чужих дата-центров.</p>
+            </article>
+            <article class="security-point">
+              <h3>Прозрачный исходный код</h3>
+              <p>Расширение для Chromium устанавливается из обычного ZIP-архива — вы в любой момент можете открыть папку и проверить каждый файл.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- КЛЮЧЕВЫЕ ФУНКЦИИ + ПОЛНАЯ МАТРИЦА МОДУЛЕЙ -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Всё в одном окне</span>
+          <h2 class="section-title">Инструменты, которые экономят часы каждый день</h2>
+          <p class="section-desc">
+            Базовый набор для контроля финансов и быстрой работы с чатами бесплатен навсегда, а Pro превращает ваш магазин в автономную систему 24/7.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card glass-card">
+            <div class="feature-card__top">
+              <div class="icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="18" y1="20" x2="18" y2="10"/>
+                  <line x1="12" y1="20" x2="12" y2="4"/>
+                  <line x1="6" y1="20" x2="6" y2="14"/>
+                </svg>
+              </div>
+              <span class="tag tag--free">Free</span>
+            </div>
+            <h3>Аналитика чистой прибыли</h3>
+            <p>
+              Считает реальный чистый доход с учётом комиссий Playerok, вывода по СБП, буста и себестоимости закупки.
+              Внутри: трекер целей, холд, структура выручки, динамика по дням, Heatmap пиковых часов и экспорт в CSV.
+            </p>
+          </article>
+
+          <article class="feature-card glass-card">
+            <div class="feature-card__top">
+              <div class="icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="4" y="2" width="16" height="20" rx="2"/>
+                  <line x1="8" y1="6" x2="16" y2="6"/>
+                  <line x1="8" y1="11" x2="10" y2="11"/>
+                  <line x1="14" y1="11" x2="16" y2="11"/>
+                  <line x1="8" y1="15" x2="10" y2="15"/>
+                  <line x1="14" y1="15" x2="16" y2="15"/>
+                </svg>
+              </div>
+              <span class="tag tag--free">Free</span>
+            </div>
+            <h3>Калькулятор и защита цены</h3>
+            <p>
+              Показывает «чистыми на руки» прямо на карточках товаров и при создании/редактировании лота.
+              Учитывает пресеты буста (0–25 ₽), комиссию площадки (10–20%) и защищает от продажи в минус.
+            </p>
+          </article>
+
+          <article class="feature-card glass-card">
+            <div class="feature-card__top">
+              <div class="icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+              </div>
+              <span class="tag tag--free">Free</span>
+            </div>
+            <h3>Умный чат, бейджи и пуши</h3>
+            <p>
+              Панель быстрых шаблонов над полем ввода с автоподстановкой <code class="inline-code">{buyer}</code>,
+              <code class="inline-code">{item}</code> и <code class="inline-code">{price}</code>,
+              бейджи постоянных клиентов и системные пуши Windows поверх игр и окон.
+            </p>
+          </article>
+
+          <article class="feature-card glass-card">
+            <div class="feature-card__top">
+              <div class="icon-badge icon-badge--pro" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                </svg>
+              </div>
+              <span class="tag tag--pro">Pro</span>
+            </div>
+            <h3>Автовыдача 24/7 и Склад ключей</h3>
+            <p>
+              Direct API работает в фоне даже при закрытой вкладке Playerok: автоподтверждение заказов, выдача 1 строки
+              ключа/аккаунта на заказ, напоминания о подтверждении, автоответы на отзывы 1–5 ★ и автопауза при 0 ключей.
+            </p>
+          </article>
+
+          <article class="feature-card glass-card">
+            <div class="feature-card__top">
+              <div class="icon-badge icon-badge--pro" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                  <polyline points="17 6 23 6 23 12"/>
+                </svg>
+              </div>
+              <span class="tag tag--pro">Pro</span>
+            </div>
+            <h3>Автоподнятие лотов и защита баланса</h3>
+            <p>
+              Выборочный буст нужных товаров по расписанию (6 / 12 / 24 часа или свой интервал).
+              Умная связка со Складом не тратит деньги на пустые лоты, а защита баланса страхует от лишних списаний.
+            </p>
+          </article>
+
+          <article class="feature-card glass-card">
+            <div class="feature-card__top">
+              <div class="icon-badge icon-badge--pro" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"/>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+              </div>
+              <span class="tag tag--pro">Pro</span>
+            </div>
+            <h3>Разведка рынка, Невидимка и Liquid Glass</h3>
+            <p>
+              Анализ оборота лотов, профилей и категорий в 1 клик. «Невидимка» с блокировкой статуса «Прочитано»,
+              автоответчик «Отошёл / Сплю», ЧС, 7 тем оформления, свои обои под стеклом и звуки заказов.
+            </p>
+          </article>
+        </div>
+
+        <!-- Полная матрица всех модулей и деталей -->
+        <div class="specs-wrap glass-card">
+          <div class="specs-head">
+            <div>
+              <span class="eyebrow">Полный список возможностей</span>
+              <h3>Детали, которые отличают SellerFlow</h3>
+              <p>Каждая мелочь продумана под реальную ежедневную работу продавца на Playerok.</p>
+            </div>
+            <span class="specs-badge">Баг-баунти · +7 дней Pro за найденный баг</span>
+          </div>
+
+          <div class="specs-grid">
+            <div class="specs-group">
+              <div class="specs-group__head">
+                <h4>Аналитика и финансы</h4>
+                <span class="tag tag--free">Free</span>
+              </div>
+              <ul class="specs-list">
+                <li><strong>Загрузка всей истории продаж (GraphQL API)</strong> с фильтрами за 7, 14, 30 дней или всё время и экспортом в <strong>CSV</strong>.</li>
+                <li><strong>Блок «В ожидании и на холде»</strong> — отдельно показывает деньги на проверке и количество неподтверждённых сделок.</li>
+                <li><strong>Точный вывод СБП (6%, мин. 60 ₽)</strong> — два режима расчёта: «В общей кассе» и «Разовый вывод».</li>
+                <li><strong>Цель по прибыли с прогнозом</strong> — считает, сколько заказов осталось до вашей цели при средней марже.</li>
+                <li><strong>Графики и Heatmap</strong> — динамика «Кривая / Столбцы», тепловая карта «Заказы / Выручка» с автоопределением пикового часа и <strong>Топ покупателей</strong> с кнопкой ЧС в 1 клик.</li>
+              </ul>
+            </div>
+
+            <div class="specs-group">
+              <div class="specs-group__head">
+                <h4>Калькулятор, чат и пуши</h4>
+                <span class="tag tag--free">Free</span>
+              </div>
+              <ul class="specs-list">
+                <li><strong>Интерактивный калькулятор лота</strong> — быстрые пресеты буста (0 / 9 / 19 / 25 ₽), комиссии площадки (10 / 15 / 18 / 20%) и защита цены от минуса.</li>
+                <li><strong>Быстрые шаблоны над полем ввода</strong> в чатах Playerok — готовые пресеты + свои кнопки с тегами <code class="inline-code">{buyer}</code>, <code class="inline-code">{item}</code>, <code class="inline-code">{price}</code> и копированием в 1 клик.</li>
+                <li><strong>4 стиля системных пушей Windows</strong> поверх игр и свёрнутого браузера: Подробный (с расчётной прибылью), Компактный, Акцентный и Тихий.</li>
+                <li><strong>Бейджи постоянных клиентов</strong> и мгновенная сводка последних отзывов магазина.</li>
+              </ul>
+            </div>
+
+            <div class="specs-group">
+              <div class="specs-group__head">
+                <h4>Автоматизация 24/7 и приватность</h4>
+                <span class="tag tag--pro">Pro</span>
+              </div>
+              <ul class="specs-list">
+                <li><strong>Direct API в фоне</strong> — автоподтверждение, первое сообщение, напоминания и автоответы на отзывы 1–5 ★ без открытой вкладки Playerok.</li>
+                <li><strong>Склад ключей</strong> — 1 строка на заказ, свои тексты под каждый лот, пуш о низком остатке и автопауза при 0 ключей.</li>
+                <li><strong>Анонимный режим «Невидимка»</strong> — блокирует запрос <code class="inline-code">markChatAsRead</code> прямо в браузере + удобный мини-индикатор в углу чата.</li>
+                <li><strong>Автоответчик «Отошёл / Сплю»</strong> с настройкой кулдауна на покупателя — отвечает только на новые сообщения (старые чаты и ЧС не трогает).</li>
+                <li><strong>Автоподнятие, Чёрный список и Разведка рынка</strong> — буст со связкой со Складом, защита баланса и анализ оборота конкурентов в 1 клик.</li>
+              </ul>
+            </div>
+
+            <div class="specs-group">
+              <div class="specs-group__head">
+                <h4>Темы Liquid Glass, обои и звуки</h4>
+                <span class="tag tag--pro">Pro</span>
+              </div>
+              <ul class="specs-list">
+                <li><strong>7 тёмных тем без перезагрузки:</strong> Obsidian OLED, Cyber Glass, Emerald Trader, Crimson Velvet, Nordic Frost, Graphite Ember, Midnight Gold + 6 акцентных цветов и 3 уровня Liquid Glass.</li>
+                <li><strong>Ночной комфорт</strong> — приглушение ярких баннеров и обложек лотов (возвращает полную яркость при наведении).</li>
+                <li><strong>Обои под стеклом везде, включая Чаты:</strong> 5 встроенных фонов или загрузка своей картинки (JPG/PNG/WebP) с ползунками <strong>Blur</strong> и затемнения.</li>
+                <li><strong>Звуки заказов:</strong> 5 синтезированных сигналов (Касса, Кристалл, Кибер-сигнал, Ночная маримба, 8-bit) или свой файл <strong>MP3 / WAV / OGG до 500 КБ</strong>.</li>
+                <li><strong>Синхронизация и рефералка:</strong> перенос Pro между браузерами и +7 дней Pro обоим за приглашённого друга.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ИНТЕРАКТИВНАЯ ПЕСОЧНИЦА «ПРОВЕРИТЬ В ЧАТЕ» -->
+    <section id="demo" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Интерактивная песочница</span>
+          <h2 class="section-title">Проверить в чате — прямо сейчас</h2>
+          <p class="section-desc">
+            Укажите любые данные тестового заказа и нажмите кнопку ниже. Посмотрите, как SellerFlow подставляет переменные, выдаёт ключ со Склада и отвечает на отзывы.
+          </p>
+        </div>
+
+        <div class="demo-shell glass-card" data-demo>
+          <!-- Верхняя строка заголовка -->
+          <div class="sandbox-top">
+            <div class="sandbox-title-group">
+              <div class="sandbox-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 3h6"/>
+                  <path d="M10 3v6l-4.5 8.2A2 2 0 0 0 7.2 20h9.6a2 2 0 0 0 1.7-2.8L14 9V3"/>
+                  <path d="M8.5 14h7"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Проверить в чате</h3>
+                <p>Посмотрите, как бот ответит покупателю в реальном времени</p>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn--outline btn--sm" data-sandbox-clear>
+              Очистить
+            </button>
+          </div>
+
+          <!-- Панель управления тестовым заказом -->
+          <div class="sandbox-controls">
+            <div class="sandbox-fields-card">
+              <div class="sandbox-fields-label">
+                <span>Тестовый заказ</span>
+                <span class="sandbox-vars">
+                  подставляется в <code class="inline-code">{buyer}</code> <code class="inline-code">{item}</code> <code class="inline-code">{price}</code>
+                </span>
+              </div>
+
+              <div class="sandbox-inputs">
+                <label class="sandbox-field">
+                  <span>Покупатель</span>
+                  <input type="text" class="sandbox-input" data-sandbox-buyer value="vortex_gg" maxlength="28" autocomplete="off">
+                </label>
+
+                <label class="sandbox-field sandbox-field--wide">
+                  <span>Товар</span>
+                  <input type="text" class="sandbox-input" data-sandbox-item value="Steam Key · Global Edition" maxlength="54" autocomplete="off">
+                </label>
+
+                <label class="sandbox-field">
+                  <span>Цена (₽)</span>
+                  <input type="number" class="sandbox-input mono" data-sandbox-price value="390" min="10" max="999999" step="10" inputmode="numeric">
+                </label>
+              </div>
+            </div>
+
+            <!-- Кнопки событий заказа -->
+            <div class="sandbox-actions">
+              <button type="button" class="sandbox-action-btn sandbox-action-btn--buy" data-sandbox-action="buy">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="9" cy="21" r="1"/>
+                  <circle cx="20" cy="21" r="1"/>
+                  <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                </svg>
+                <span>Покупка</span>
+              </button>
+
+              <button type="button" class="sandbox-action-btn sandbox-action-btn--remind" data-sandbox-action="remind">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                </svg>
+                <span>Напомнить</span>
+              </button>
+
+              <button type="button" class="sandbox-action-btn sandbox-action-btn--confirm" data-sandbox-action="confirm">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                <span>Подтвердил</span>
+              </button>
+            </div>
+
+            <!-- Кнопки отзывов 1–5 ★ -->
+            <div class="sandbox-review-bar">
+              <span class="sandbox-review-label">Отзыв покупателя:</span>
+              <div class="sandbox-stars" role="group" aria-label="Отправить тестовый отзыв от 1 до 5 звёзд">
+                <button type="button" class="star-btn mono" data-sandbox-review="1">1 ★</button>
+                <button type="button" class="star-btn mono" data-sandbox-review="2">2 ★</button>
+                <button type="button" class="star-btn mono" data-sandbox-review="3">3 ★</button>
+                <button type="button" class="star-btn mono" data-sandbox-review="4">4 ★</button>
+                <button type="button" class="star-btn mono" data-sandbox-review="5">5 ★</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Двухколоночная рабочая область: чат + телеметрия SellerFlow -->
+          <div class="demo-grid">
+            <!-- Левая колонка: Чат -->
+            <div class="demo-pane demo-chat-pane">
+              <div class="demo-pane-head">
+                <div class="demo-buyer">
+                  <span class="demo-avatar mono" data-demo-avatar>VG</span>
+                  <div class="demo-buyer-meta">
+                    <strong data-demo-buyer>vortex_gg</strong>
+                    <span class="demo-buyer-badge" data-demo-item-preview>Steam Key · Global Edition · 390 ₽</span>
+                  </div>
+                </div>
+                <span class="demo-status-pill">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span>Direct API · локально</span>
+                </span>
+              </div>
+
+              <div class="demo-messages" data-demo-messages aria-live="polite">
+                <div class="sandbox-empty" data-sandbox-empty>
+                  <p>Нажмите <strong>«Покупка»</strong>, <strong>«Напомнить»</strong>, <strong>«Подтвердил»</strong> или любую оценку <strong>1–5 ★</strong>, чтобы проверить ответы бота.</p>
+                </div>
+              </div>
+
+              <div class="demo-typing" data-demo-typing hidden>
+                <span class="typing-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span data-demo-typing-text>SellerFlow формирует ответ...</span>
+              </div>
+            </div>
+
+            <!-- Правая колонка: Склад, расчёт прибыли и лог Direct API -->
+            <div class="demo-pane demo-hud-pane">
+              <div class="demo-metrics">
+                <div class="demo-metric-card">
+                  <span class="demo-metric-label">Чистыми с заказа</span>
+                  <strong class="demo-metric-value mono" data-demo-profit>~330 ₽</strong>
+                  <span class="demo-metric-sub" data-demo-profit-note>минус 10% площадка и 6% СБП</span>
+                </div>
+                <div class="demo-metric-card">
+                  <span class="demo-metric-label">Склад ключей</span>
+                  <strong class="demo-metric-value mono" data-demo-stock-count>3 шт.</strong>
+                  <span class="demo-metric-sub" data-demo-lot-state>1 строка = 1 покупка</span>
+                </div>
+              </div>
+
+              <div class="demo-block">
+                <div class="demo-block-head">
+                  <span>Склад лота (локально)</span>
+                  <span class="mono demo-block-tag">автовыдача</span>
+                </div>
+                <ul class="demo-stock-list" data-demo-stock-list></ul>
+              </div>
+
+              <div class="demo-block demo-block--log">
+                <div class="demo-block-head">
+                  <span>События Direct API</span>
+                  <span class="mono demo-block-tag">live</span>
+                </div>
+                <ul class="demo-log-list mono" data-demo-log-list></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- СРАВНЕНИЕ FREE VS PRO -->
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Честные условия</span>
+          <h2 class="section-title">Free навсегда или полная автоматизация в Pro</h2>
+          <p class="section-desc">
+            Попробуйте все возможности Pro бесплатно 7 дней без банковской карты. Продление — одноразовым ключом без автосписаний.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- FREE -->
+          <article class="pricing-card glass-card">
+            <div class="pricing-card__head">
+              <div class="pricing-card__title-row">
+                <h3>SellerFlow Free</h3>
+                <span class="tag tag--free">Навсегда</span>
+              </div>
+              <div class="pricing-price">
+                <span class="pricing-amount mono">0 ₽</span>
+                <span class="pricing-period">/ без ограничений по времени</span>
+              </div>
+              <p class="pricing-note">Всё необходимое для учёта чистой прибыли и быстрой работы с покупателями.</p>
+            </div>
+
+            <ul class="check-list">
+              <li>Аналитика чистой прибыли (GraphQL-история, холд, СБП-вывод, закупка, буст, трекер целей, Heatmap, экспорт CSV, топ товаров и покупателей)</li>
+              <li>Калькулятор прибыли на сайте, защита цены при создании лота и подсказка «чистыми на руки» на карточках</li>
+              <li>Панель быстрых шаблонов в чате в 1 клик с переменными <code class="inline-code">{buyer}</code>, <code class="inline-code">{item}</code>, <code class="inline-code">{price}</code></li>
+              <li>Бейджи постоянных клиентов в списке диалогов и окне чата</li>
+              <li>Системные пуш-уведомления Windows поверх игр и окон (4 стиля)</li>
+            </ul>
+
+            <div class="pricing-card__footer">
+              <a href="#install" class="btn btn--glass btn--block">Установить бесплатно</a>
+            </div>
+          </article>
+
+          <!-- PRO -->
+          <article class="pricing-card glass-card pricing-card--pro">
+            <div class="pricing-ribbon">7 дней бесплатно без карты</div>
+            <div class="pricing-card__head">
+              <div class="pricing-card__title-row">
+                <h3>SellerFlow Pro</h3>
+                <span class="tag tag--pro">Полный комбайн</span>
+              </div>
+              <div class="pricing-price">
+                <span class="pricing-amount mono">149 ₽</span>
+                <span class="pricing-period">/ 30 дней по одноразовому ключу</span>
+              </div>
+              <p class="pricing-note">Включает все функции Free + полную автоматизацию продаж, разведку рынка и кастомизацию.</p>
+            </div>
+
+            <ul class="check-list check-list--pro">
+              <li><strong>Автовыдача 24/7 (Direct API):</strong> автоподтверждение, первое сообщение, напоминания, автоответы на отзывы 1–5 ★ (даже при закрытой вкладке Playerok)</li>
+              <li><strong>Склад ключей:</strong> привязка к лотам, 1 строка на заказ, свои тексты, уведомление о низком остатке и автопауза при 0</li>
+              <li><strong>Автоподнятие лотов:</strong> расписание 6 / 12 / 24 ч или свой интервал, связка со Складом и защита баланса</li>
+              <li><strong>Режим «Невидимка»:</strong> блокировка <code class="inline-code">markChatAsRead</code> и чтение чатов без статуса «Прочитано»</li>
+              <li><strong>Автоответчик и защита:</strong> статус «Отошёл / Сплю» с кулдауном на покупателя и Чёрный список</li>
+              <li><strong>Разведка рынка:</strong> анализ продаж и оборота лотов, профилей продавцов и категорий в 1 клик</li>
+              <li><strong>Темы Liquid Glass, обои и звуки:</strong> 7 тёмных тем, свои обои под стеклом с Blur, ночное приглушение, 5 звуков или свой MP3/WAV/OGG</li>
+              <li><strong>Бонусы и синхронизация:</strong> перенос подписки между браузерами, рефералка (+7 дней обоим) и +7 дней Pro за найденный баг</li>
+            </ul>
+
+            <div class="pricing-card__footer">
+              <a
+                href="https://funpay.com/lots/offer?id=84923999"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--primary btn--block"
+              >
+                Купить Pro-ключ на FunPay (автовыдача 24/7)
+              </a>
+              <p class="pricing-hint">
+                Пробные 7 дней включаются сразу в расширении. Купить ключ можно здесь или прямо из вкладки «Подписка Pro».
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- БЛОК УСТАНОВКИ -->
+    <section id="install" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Запуск за 1 минуту</span>
+          <h2 class="section-title">Установка на компьютер</h2>
+          <p class="section-desc">
+            Выберите ваш браузер. После установки откройте Playerok — панель SellerFlow появится автоматически.
+          </p>
+        </div>
+
+        <div class="install-grid">
+          <!-- CHROME / YANDEX / EDGE / OPERA -->
+          <article class="install-card glass-card">
+            <div class="install-card__head">
+              <h3>Chrome, Яндекс Браузер, Edge, Opera</h3>
+              <span class="mono install-meta">ZIP · v1.1.0</span>
+            </div>
+
+            <ol class="steps-list">
+              <li>
+                <span class="step-num">1</span>
+                <div>
+                  <strong>Скачайте и распакуйте архив</strong>
+                  <p>Распакуйте архив <code class="inline-code">sellerflow-chrome-v1.1.0.zip</code> в постоянную папку, например <code class="inline-code">C:\SellerFlow</code>, и не удаляйте её после установки.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <div>
+                  <strong>Откройте страницу расширений</strong>
+                  <p>
+                    Вставьте в адресную строку
+                    <button type="button" class="copy-chip mono" data-copy-text="chrome://extensions" title="Нажмите, чтобы скопировать">
+                      chrome://extensions
+                    </button>
+                    (для Яндекс — <code class="inline-code">browser://extensions</code>, для Opera — <code class="inline-code">opera://extensions</code>) и включите <strong>«Режим разработчика»</strong>.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">3</span>
+                <div>
+                  <strong>Загрузите папку с расширением</strong>
+                  <p>Нажмите <strong>«Загрузить распакованное расширение»</strong> и выберите распакованную папку <code class="inline-code">C:\SellerFlow</code>.</p>
+                </div>
+              </li>
+            </ol>
+
+            <div class="install-card__actions">
+              <a
+                href="downloads/sellerflow-chrome-v1.1.0.zip"
+                download="sellerflow-chrome-v1.1.0.zip"
+                class="btn btn--primary"
+                data-open-modal="chrome-install"
+              >
+                Скачать для Chromium (v1.1.0)
+              </a>
+              <button type="button" class="btn btn--outline" data-open-modal="chrome-install">
+                Открыть инструкцию
+              </button>
+            </div>
+          </article>
+
+          <!-- FIREFOX -->
+          <article class="install-card glass-card">
+            <div class="install-card__head">
+              <h3>Mozilla Firefox</h3>
+              <span class="mono install-meta">Mozilla AMO · Официально</span>
+            </div>
+
+            <p class="install-card__desc">
+              Официальная одобренная страница в каталоге Mozilla Add-ons — установка в один клик без ручной настройки.
+            </p>
+
+            <ul class="amo-perks">
+              <li>
+                <strong>Официальная публикация в Mozilla AMO</strong>
+                <span>Цифровая подпись и проверка дополнения в каталоге Mozilla.</span>
+              </li>
+              <li>
+                <strong>Установка в 1 клик</strong>
+                <span>Без распаковки ZIP-архивов и включения режима разработчика.</span>
+              </li>
+              <li>
+                <strong>Автоматические обновления</strong>
+                <span>Свежие фиксы под Playerok устанавливаются автоматически в фоне.</span>
+              </li>
+              <li>
+                <strong>Общая подписка Pro</strong>
+                <span>Ключ и настройки синхронизируются между Firefox и браузерами на Chromium.</span>
+              </li>
+            </ul>
+
+            <div class="install-card__actions">
+              <a
+                href="https://addons.mozilla.org/addon/sellerflow/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--glass btn--block"
+                data-firefox-link
+              >
+                Установить для Firefox (Mozilla AMO)
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- БЫСТРЫЙ СТАРТ (КАК НАЧАТЬ РАБОТУ) -->
+    <section id="quickstart" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Быстрый старт</span>
+          <h2 class="section-title">Как начать работу</h2>
+          <p class="section-desc">
+            Четыре шага от установки расширения до первого расчёта чистой прибыли и запуска автоматизации.
+          </p>
+        </div>
+
+        <ol class="quickstart-grid">
+          <li class="quickstart-card glass-card">
+            <span class="quickstart-step mono">01</span>
+            <h3>Установите расширение</h3>
+            <p>
+              Для Firefox — в 1 клик из <a href="https://addons.mozilla.org/addon/sellerflow/" target="_blank" rel="noopener noreferrer" class="quickstart-link">каталога Mozilla</a>.
+              Для Chrome, Яндекс, Edge и Opera — распакуйте архив в постоянную папку и загрузите в «Расширения».
+            </p>
+          </li>
+
+          <li class="quickstart-card glass-card">
+            <span class="quickstart-step mono">02</span>
+            <h3>Откройте Playerok</h3>
+            <p>
+              Перейдите на <code class="inline-code">playerok.com</code> и убедитесь, что вы вошли в свой аккаунт продавца — расширение работает прямо через вашу локальную сессию.
+            </p>
+          </li>
+
+          <li class="quickstart-card glass-card">
+            <span class="quickstart-step mono">03</span>
+            <h3>Загрузите продажи</h3>
+            <p>
+              Откройте панель SellerFlow, перейдите в раздел <strong>«📊 Аналитика»</strong> и нажмите <strong>«Загрузить все продажи»</strong> — история, чистая прибыль с учётом комиссий и графики построятся автоматически.
+            </p>
+          </li>
+
+          <li class="quickstart-card glass-card">
+            <span class="quickstart-step mono">04</span>
+            <h3>Включите нужные модули</h3>
+            <p>
+              При желании укажите себестоимость товаров и активируйте инструменты под ваш магазин: шаблоны чата, автовыдачу, Склад ключей и автоподнятие.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="container container--narrow">
+        <div class="section-head">
+          <span class="eyebrow">Частые вопросы</span>
+          <h2 class="section-title">FAQ</h2>
+        </div>
+
+        <div class="faq-list">
+          <article class="faq-item glass-card">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Это точно безопасно? Расширение отправляет мои куки или пароль на сервер?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>
+                Нет. SellerFlow работает на 100% локально в вашем браузере. Ваши куки, пароли, токены сессии Playerok,
+                история чатов и ключи со Склада никогда не покидают ваше устройство. Для Pro-подписки проверяется только статус вашего одноразового ключа.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item glass-card">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Автовыдача будет работать, если закрыть вкладку Playerok?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>
+                Да. В Pro-версии автовыдача работает через Direct API в фоновом процессе расширения — вкладку Playerok
+                держать открытой не нужно, достаточно чтобы был запущен сам браузер на ПК и был доступ в интернет.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item glass-card">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Почему версию для Chrome / Яндекс / Edge / Opera нужно ставить из ZIP?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>
+                Прямая раздача ZIP-архива позволяет мгновенно выпускать фиксы под обновления Playerok без недельных задержек модерации магазина
+                и даёт вам полную прозрачность — вы сами видите все файлы расширения на своём компьютере. Установка занимает меньше минуты.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item glass-card">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Нужна ли банковская карта для 7 дней Pro? Будут ли автосписания?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>
+                Карта не нужна и автосписаний нет. Пробные 7 дней активируются прямо в расширении. Если решите продлить,
+                просто покупаете одноразовый ключ на 30 дней за 149 ₽ на FunPay (автовыдача 24/7) и вводите его во вкладке «Подписка Pro».
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item glass-card">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Можно ли пользоваться Pro в двух браузерах или получить дни бесплатно?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>
+                Да, в SellerFlow Pro встроена синхронизация подписки между браузерами. Также действует реферальная программа
+                (+7 дней Pro обоим за друга) и бонус +7 дней Pro за сообщение о найденном баге.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ФУТЕР -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="brand">
+          <img src="assets/icon.png" alt="SellerFlow" class="brand-logo" width="28" height="28">
+          <span class="brand-name">SellerFlow</span>
+        </div>
+        <p class="footer-disclaimer">
+          Независимое локальное расширение для продавцов. Не является официальным продуктом и не аффилировано с Playerok.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="downloads/sellerflow-chrome-v1.1.0.zip" download="sellerflow-chrome-v1.1.0.zip" data-open-modal="chrome-install">Chromium ZIP (v1.1.0)</a>
+        <a href="https://addons.mozilla.org/addon/sellerflow/" target="_blank" rel="noopener noreferrer" data-firefox-link>Firefox AMO</a>
+        <a href="https://funpay.com/lots/offer?id=84923999" target="_blank" rel="noopener noreferrer">Купить Pro (FunPay)</a>
+        <button type="button" class="footer-link-btn" data-copy-link>Скопировать ссылку</button>
+      </div>
+
+      <div class="footer-copy">© 2026 SellerFlow</div>
+    </div>
+  </footer>
+
+  <!-- МОДАЛЬНОЕ ОКНО УСТАНОВКИ CHROMIUM -->
+  <div class="modal" id="chrome-install-modal" role="dialog" aria-modal="true" aria-labelledby="chrome-modal-title" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog glass-card">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">Chrome · Яндекс · Edge · Opera</span>
+          <h3 id="chrome-modal-title">Установка v1.1.0 за 3 шага</h3>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Закрыть окно">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p class="modal-intro">
+          Если загрузка архива не началась автоматически, нажмите кнопку скачивания внизу окна.
+        </p>
+
+        <ol class="steps-list steps-list--compact">
+          <li>
+            <span class="step-num">1</span>
+            <div>
+              <strong>Распакуйте ZIP-архив в постоянную папку</strong>
+              <p>Распакуйте архив <code class="inline-code">sellerflow-chrome-v1.1.0.zip</code> в постоянную папку, например <code class="inline-code">C:\SellerFlow</code>, и не удаляйте её после установки.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <div>
+              <strong>Откройте страницу расширений и «Режим разработчика»</strong>
+              <p>
+                Скопируйте адрес
+                <button type="button" class="copy-chip mono" data-copy-text="chrome://extensions">chrome://extensions</button>
+                (для Яндекс — <button type="button" class="copy-chip mono" data-copy-text="browser://extensions">browser://extensions</button>,
+                для Opera — <button type="button" class="copy-chip mono" data-copy-text="opera://extensions">opera://extensions</button>),
+                вставьте в новую вкладку и включите <strong>«Режим разработчика»</strong>.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <div>
+              <strong>Нажмите «Загрузить распакованное расширение»</strong>
+              <p>Выберите папку <code class="inline-code">C:\SellerFlow</code>. Готово — откройте <code class="inline-code">playerok.com</code> и загрузите историю продаж в «📊 Аналитике».</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="modal-footer">
+        <a
+          href="downloads/sellerflow-chrome-v1.1.0.zip"
+          download="sellerflow-chrome-v1.1.0.zip"
+          class="btn btn--primary"
+        >
+          Скачать ZIP ещё раз (v1.1.0)
+        </a>
+        <button type="button" class="btn btn--outline" data-close-modal>Понятно</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ТОСТ-УВЕДОМЛЕНИЕ -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
