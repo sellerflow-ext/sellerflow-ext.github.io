@@ -24,7 +24,7 @@
   --accent-amber: #fbbf24;
   --accent-sky: #7dd3fc;
 
-  --shadow-glass: 0 20px 50px rgba(0, 0, 0, 0.52);
+  --shadow-glass: 0 14px 32px rgba(0, 0, 0, 0.45);
   --specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.12);
 
   --radius-sm: 10px;
@@ -170,6 +170,8 @@ input:focus-visible {
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
+  contain: strict;
+  transform: translateZ(0);
   background:
     radial-gradient(ellipse 75% 42% at 50% -8%, rgba(255, 255, 255, 0.068), transparent 72%),
     linear-gradient(180deg, #090a0d 0%, #07080a 55%, #050608 100%);
@@ -178,8 +180,7 @@ input:focus-visible {
 .ambient-orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(130px);
-  will-change: transform, opacity;
+  will-change: transform;
 }
 
 .ambient-orb--violet {
@@ -189,8 +190,7 @@ input:focus-visible {
   left: 50%;
   margin-left: -310px;
   opacity: 0.14;
-  background: radial-gradient(circle, #cbd5e1 0%, rgba(203, 213, 225, 0) 70%);
-  animation: ambientPulse 12s ease-in-out infinite alternate;
+  background: radial-gradient(circle, rgba(203, 213, 225, 1) 0%, rgba(203, 213, 225, 0.38) 35%, transparent 70%);
 }
 
 .ambient-orb--cyan {
@@ -199,7 +199,7 @@ input:focus-visible {
   top: 34%;
   right: -200px;
   opacity: 0.08;
-  background: radial-gradient(circle, #94a3b8 0%, rgba(148, 163, 184, 0) 70%);
+  background: radial-gradient(circle, rgba(148, 163, 184, 1) 0%, rgba(148, 163, 184, 0.35) 35%, transparent 70%);
 }
 
 .ambient-orb--magenta {
@@ -208,17 +208,7 @@ input:focus-visible {
   bottom: -240px;
   left: -140px;
   opacity: 0.09;
-  background: radial-gradient(circle, #818cf8 0%, rgba(129, 140, 248, 0) 72%);
-  animation: ambientPulse 15s ease-in-out infinite alternate-reverse;
-}
-
-@keyframes ambientPulse {
-  0% {
-    opacity: 0.1;
-  }
-  100% {
-    opacity: 0.18;
-  }
+  background: radial-gradient(circle, rgba(129, 140, 248, 1) 0%, rgba(129, 140, 248, 0.35) 35%, transparent 70%);
 }
 
 .ambient-grid {
@@ -320,16 +310,16 @@ input:focus-visible {
 .glass-card {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.048) 0%,
-    rgba(255, 255, 255, 0.018) 100%
-  );
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.05) 0%,
+      rgba(255, 255, 255, 0.012) 100%
+    ),
+    rgba(15, 17, 24, 0.84);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-glass), var(--specular-top);
-  backdrop-filter: blur(22px) saturate(135%);
-  -webkit-backdrop-filter: blur(22px) saturate(135%);
 }
 
 .glass-card::after {
@@ -360,12 +350,13 @@ input:focus-visible {
 
 .glass-card--accent {
   border-color: rgba(255, 255, 255, 0.14);
-  background: linear-gradient(
-    160deg,
-    rgba(255, 255, 255, 0.06) 0%,
-    rgba(17, 20, 27, 0.78) 55%,
-    rgba(52, 211, 153, 0.04) 100%
-  );
+  background:
+    linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.065) 0%,
+      rgba(52, 211, 153, 0.04) 100%
+    ),
+    rgba(15, 17, 24, 0.88);
 }
 
 /* Тонкий скользящий стеклянный блик по верхней грани ключевых карточек */
@@ -426,11 +417,9 @@ input:focus-visible {
   font-size: 0.82rem;
   font-weight: 500;
   color: #d6dbe5;
-  background: rgba(255, 255, 255, 0.045);
+  background: rgba(18, 20, 28, 0.86);
   border: 1px solid var(--border-medium);
   box-shadow: var(--specular-top);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
 }
 
 .glass-pill::after {
@@ -564,15 +553,13 @@ input:focus-visible {
 
 .btn--glass {
   color: var(--text-primary);
-  background-color: rgba(255, 255, 255, 0.05);
+  background-color: rgba(20, 22, 30, 0.82);
   border: 1px solid var(--border-medium);
   box-shadow: var(--specular-top), 0 8px 20px rgba(0, 0, 0, 0.25);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
 }
 
 .btn--glass:hover {
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(30, 33, 44, 0.9);
   border-color: var(--border-strong);
 }
 
@@ -710,17 +697,17 @@ input:focus-visible {
   top: 0;
   z-index: 40;
   height: var(--header-height);
-  background: rgba(7, 8, 10, 0.55);
+  background: rgba(7, 8, 10, 0.78);
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .site-header.is-scrolled {
-  background: rgba(7, 8, 10, 0.84);
+  background: rgba(7, 8, 10, 0.9);
   border-bottom-color: rgba(255, 255, 255, 0.11);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
 .header-inner {
@@ -2298,7 +2285,7 @@ input:focus-visible {
   padding: 24px;
   background: rgba(14, 16, 22, 0.94);
   border-color: var(--border-medium);
-  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75), var(--specular-top);
+  box-shadow: 0 20px 38px rgba(0, 0, 0, 0.72), var(--specular-top);
   animation: modalIn 0.24s var(--ease-out-expo);
 }
 
@@ -2363,9 +2350,7 @@ input:focus-visible {
   color: var(--text-primary);
   background: rgba(18, 20, 27, 0.95);
   border: 1px solid var(--border-strong);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
   transition: transform 0.26s var(--ease-out-expo), opacity 0.24s ease;
   max-width: calc(100vw - 28px);
   text-align: center;
