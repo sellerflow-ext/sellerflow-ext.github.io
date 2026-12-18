@@ -19,24 +19,35 @@
   document.body.prepend(progressWrap);
 
   let scrollTicking = false;
+  let cachedMaxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  let lastScrolled = null;
+  let lastOrbShift = -1;
+
+  function updateMaxScroll() {
+    cachedMaxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  }
 
   function updateScrollEffects() {
     scrollTicking = false;
     const scrollY = window.scrollY || window.pageYOffset || 0;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = docHeight > 0 ? Math.min(Math.max(scrollY / docHeight, 0), 1) : 0;
+    const progress = cachedMaxScroll > 0 ? Math.min(Math.max(scrollY / cachedMaxScroll, 0), 1) : 0;
 
     progressBar.style.transform = `scaleX(${progress})`;
 
-    if (headerEl) {
-      headerEl.classList.toggle('is-scrolled', scrollY > 16);
+    const isScrolled = scrollY > 16;
+    if (headerEl && isScrolled !== lastScrolled) {
+      lastScrolled = isScrolled;
+      headerEl.classList.toggle('is-scrolled', isScrolled);
     }
 
     if (!prefersReducedMotion && ambientOrbs.length) {
       const shift = Math.min(scrollY * 0.06, 90);
-      if (ambientOrbs[0]) ambientOrbs[0].style.transform = `translate3d(0, ${shift}px, 0)`;
-      if (ambientOrbs[1]) ambientOrbs[1].style.transform = `translate3d(0, ${-shift * 0.8}px, 0)`;
-      if (ambientOrbs[2]) ambientOrbs[2].style.transform = `translate3d(0, ${-shift * 0.5}px, 0)`;
+      if (shift !== lastOrbShift) {
+        lastOrbShift = shift;
+        if (ambientOrbs[0]) ambientOrbs[0].style.transform = `translate3d(0, ${shift}px, 0)`;
+        if (ambientOrbs[1]) ambientOrbs[1].style.transform = `translate3d(0, ${-shift * 0.8}px, 0)`;
+        if (ambientOrbs[2]) ambientOrbs[2].style.transform = `translate3d(0, ${-shift * 0.5}px, 0)`;
+      }
     }
   }
 
@@ -51,7 +62,25 @@
     { passive: true }
   );
 
-  window.addEventListener('resize', () => requestAnimationFrame(updateScrollEffects), { passive: true });
+  window.addEventListener(
+    'resize',
+    () => {
+      updateMaxScroll();
+      if (!scrollTicking) {
+        scrollTicking = true;
+        requestAnimationFrame(updateScrollEffects);
+      }
+    },
+    { passive: true }
+  );
+
+  if ('ResizeObserver' in window) {
+    const docResizeObserver = new ResizeObserver(() => {
+      updateMaxScroll();
+    });
+    docResizeObserver.observe(document.documentElement);
+  }
+
   updateScrollEffects();
 
   /* ========================================================================
@@ -735,24 +764,32 @@
 
       function createFlake(randomY = true) {
         const depth = Math.random();
+        const alpha = 0.14 + depth * 0.34;
         return {
           x: Math.random() * width,
           y: randomY ? Math.random() * height : -8,
-          r: 0.9 + depth * 1.65,
+          r: 0.9 + depth * 1.8,
           vy: 0.18 + depth * 0.42,
           vx: (Math.random() - 0.5) * 0.14,
           swayAmp: 0.18 + depth * 0.35,
           swayFreq: 0.004 + Math.random() * 0.006,
           phase: Math.random() * Math.PI * 2,
-          alpha: 0.12 + depth * 0.34
+          color: `rgba(236, 242, 248, ${alpha.toFixed(2)})`
         };
       }
 
       function resizeSnow() {
         const rect = heroSection.getBoundingClientRect();
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        width = Math.max(1, Math.floor(rect.width));
-        height = Math.max(1, Math.floor(rect.height));
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        const nextWidth = Math.max(1, Math.floor(rect.width));
+        const nextHeight = Math.max(1, Math.floor(rect.height));
+
+        if (nextWidth === width && nextHeight === height && flakes.length) {
+          return;
+        }
+
+        width = nextWidth;
+        height = nextHeight;
 
         snowCanvas.width = Math.floor(width * dpr);
         snowCanvas.height = Math.floor(height * dpr);
@@ -760,6 +797,13 @@
 
         const targetCount = width < 640 ? 18 : 34;
         flakes = Array.from({ length: targetCount }, () => createFlake(true));
+      }
+
+      function stopSnow() {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
       }
 
       function drawSnow(now) {
@@ -782,14 +826,9 @@
           if (f.x < -10) f.x = width + 10;
           if (f.x > width + 10) f.x = -10;
 
-          const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 2.2);
-          grad.addColorStop(0, `rgba(241, 245, 249, ${f.alpha})`);
-          grad.addColorStop(0.55, `rgba(226, 232, 240, ${f.alpha * 0.45})`);
-          grad.addColorStop(1, 'rgba(226, 232, 240, 0)');
-
-          ctx.fillStyle = grad;
+          ctx.fillStyle = f.color;
           ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r * 2.2, 0, Math.PI * 2);
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
           ctx.fill();
         }
 
@@ -797,7 +836,7 @@
       }
 
       function startSnow() {
-        if (!rafId && isHeroVisible && !document.hidden) {
+        if (rafId === null && isHeroVisible && !document.hidden) {
           rafId = requestAnimationFrame(drawSnow);
         }
       }
@@ -807,14 +846,22 @@
 
       window.addEventListener('resize', resizeSnow, { passive: true });
       document.addEventListener('visibilitychange', () => {
-        if (!document.hidden) startSnow();
+        if (document.hidden) {
+          stopSnow();
+        } else {
+          startSnow();
+        }
       });
 
       if ('IntersectionObserver' in window) {
         const snowObserver = new IntersectionObserver(
           (entries) => {
             isHeroVisible = entries.some((entry) => entry.isIntersecting);
-            if (isHeroVisible) startSnow();
+            if (isHeroVisible && !document.hidden) {
+              startSnow();
+            } else {
+              stopSnow();
+            }
           },
           { threshold: 0.02 }
         );
