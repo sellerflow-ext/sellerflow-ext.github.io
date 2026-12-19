@@ -5,10 +5,9 @@
   const supportsFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   /* ========================================================================
-     1. Полоса прогресса скролла + состояние шапки + мягкий параллакс света
+     1. Полоса прогресса скролла + состояние шапки
      ======================================================================== */
   const headerEl = document.querySelector('.site-header');
-  const ambientOrbs = Array.from(document.querySelectorAll('.ambient-orb'));
 
   const progressWrap = document.createElement('div');
   progressWrap.className = 'scroll-progress';
@@ -21,7 +20,6 @@
   let scrollTicking = false;
   let cachedMaxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
   let lastScrolled = null;
-  let lastOrbShift = -1;
 
   function updateMaxScroll() {
     cachedMaxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
@@ -38,16 +36,6 @@
     if (headerEl && isScrolled !== lastScrolled) {
       lastScrolled = isScrolled;
       headerEl.classList.toggle('is-scrolled', isScrolled);
-    }
-
-    if (!prefersReducedMotion && ambientOrbs.length) {
-      const shift = Math.min(scrollY * 0.06, 90);
-      if (shift !== lastOrbShift) {
-        lastOrbShift = shift;
-        if (ambientOrbs[0]) ambientOrbs[0].style.transform = `translate3d(0, ${shift}px, 0)`;
-        if (ambientOrbs[1]) ambientOrbs[1].style.transform = `translate3d(0, ${-shift * 0.8}px, 0)`;
-        if (ambientOrbs[2]) ambientOrbs[2].style.transform = `translate3d(0, ${-shift * 0.5}px, 0)`;
-      }
     }
   }
 
@@ -761,6 +749,8 @@
       let flakes = [];
       let rafId = null;
       let isHeroVisible = true;
+      let isScrolling = false;
+      let scrollResumeTimer = null;
 
       function createFlake(randomY = true) {
         const depth = Math.random();
@@ -780,7 +770,7 @@
 
       function resizeSnow() {
         const rect = heroSection.getBoundingClientRect();
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        const dpr = 1;
         const nextWidth = Math.max(1, Math.floor(rect.width));
         const nextHeight = Math.max(1, Math.floor(rect.height));
 
@@ -807,7 +797,7 @@
       }
 
       function drawSnow(now) {
-        if (!isHeroVisible || document.hidden) {
+        if (!isHeroVisible || document.hidden || isScrolling) {
           rafId = null;
           return;
         }
@@ -836,7 +826,7 @@
       }
 
       function startSnow() {
-        if (rafId === null && isHeroVisible && !document.hidden) {
+        if (rafId === null && isHeroVisible && !document.hidden && !isScrolling) {
           rafId = requestAnimationFrame(drawSnow);
         }
       }
@@ -845,6 +835,20 @@
       startSnow();
 
       window.addEventListener('resize', resizeSnow, { passive: true });
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!isHeroVisible || document.hidden) return;
+          isScrolling = true;
+          stopSnow();
+          clearTimeout(scrollResumeTimer);
+          scrollResumeTimer = setTimeout(() => {
+            isScrolling = false;
+            startSnow();
+          }, 120);
+        },
+        { passive: true }
+      );
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) {
           stopSnow();
@@ -857,7 +861,7 @@
         const snowObserver = new IntersectionObserver(
           (entries) => {
             isHeroVisible = entries.some((entry) => entry.isIntersecting);
-            if (isHeroVisible && !document.hidden) {
+            if (isHeroVisible && !document.hidden && !isScrolling) {
               startSnow();
             } else {
               stopSnow();
@@ -869,4 +873,44 @@
       }
     }
   }
+
+  /* ========================================================================
+     11. Цели Яндекс Метрики (115206956) без блокировки переходов
+     ======================================================================== */
+  function trackMetrikaGoal(goalName) {
+    try {
+      if (typeof ym === 'function') {
+        ym(115206956, 'reachGoal', goalName);
+      }
+    } catch (_) {
+      // Игнорируем ошибки блокировщиков рекламы, чтобы ссылки работали всегда
+    }
+  }
+
+  document.addEventListener('click', (event) => {
+    const targetEl = event.target instanceof Element ? event.target : event.target?.parentElement;
+    const link = targetEl ? targetEl.closest('a') : null;
+    if (!link) return;
+
+    const href = (link.getAttribute('href') || '').toLowerCase();
+    const downloadAttr = (link.getAttribute('download') || '').toLowerCase();
+
+    if (
+      href.includes('sellerflow-chrome-') ||
+      href.endsWith('.zip') ||
+      downloadAttr.endsWith('.zip')
+    ) {
+      trackMetrikaGoal('click_download_zip');
+      return;
+    }
+
+    if (href.includes('addons.mozilla.org') || link.hasAttribute('data-firefox-link')) {
+      trackMetrikaGoal('click_firefox');
+      return;
+    }
+
+    if (href.includes('funpay.com')) {
+      trackMetrikaGoal('click_buy_pro');
+    }
+  });
 })();
