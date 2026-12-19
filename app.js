@@ -877,9 +877,27 @@
   /* ========================================================================
      11. Цели Яндекс Метрики (115206956) без блокировки переходов
      ======================================================================== */
+  const isYmDebug = window.location.search.includes('_ym_debug=1');
+
+  if (isYmDebug) {
+    setTimeout(() => {
+      const ymLoaded = Boolean(window.Ya && (window.Ya.Metrika2 || window.Ya._metrika));
+      if (!ymLoaded) {
+        console.log('[SF Metrika] Скрипт mc.yandex.ru не загрузился: заблокирован браузером, расширением или сетью');
+      } else {
+        console.log('[SF Metrika] Скрипт mc.yandex.ru загружен успешно');
+      }
+      console.log(`[SF Metrika] location.search: ${window.location.search}`);
+    }, 2000);
+  }
+
   function trackMetrikaGoal(goalName) {
+    const ymLoaded = typeof ym === 'function';
+    if (isYmDebug) {
+      console.log(`[SF Metrika] reachGoal: ${goalName}, ymLoaded: ${ymLoaded}`);
+    }
     try {
-      if (typeof ym === 'function') {
+      if (ymLoaded) {
         ym(115206956, 'reachGoal', goalName);
       }
     } catch (_) {
