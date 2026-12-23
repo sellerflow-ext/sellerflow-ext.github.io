@@ -3,3 +3,10 @@
 wrangler.*
 .DS_Store
 Thumbs.db
+AGENTS.md
+.codex/
+.env
+.env.*
+*.token
+*.bak
+*.tmp

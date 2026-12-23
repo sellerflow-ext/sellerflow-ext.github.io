@@ -1,5 +1,5 @@
 {
-  "version": "1.1.1",
+  "version": "1.1.2",
   "downloadUrl": "https://sellerflow-ext.github.io/#install",
-  "changelog": "Исправлено отображение тем Liquid Glass, кнопки «Купить» и текста на странице товара после обновления Playerok."
+  "changelog": "Режим стримера 2.0, компактный popup 2×2, ползунок затемнения 10–70%, ускоренные темы Liquid Glass, фиксы «Невидимки», JSON-бэкапа в Firefox и 4 стиля пуш-уведомлений в Free."
 }
