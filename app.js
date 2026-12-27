@@ -2,7 +2,7 @@
   'use strict';
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const supportsFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
 
   /* ========================================================================
      1. Полоса прогресса скролла + состояние шапки
@@ -133,6 +133,7 @@
       '.security-banner',
       '.specs-wrap',
       '.demo-shell',
+      '.final-panel',
       '.site-footer .footer-inner'
     ];
     singleSelectors.forEach((selector) => {
@@ -143,17 +144,17 @@
     });
 
     const staggerGroups = [
-      '.trust-strip .trust-item',
       '.security-grid .security-point',
       '.features-grid .feature-card',
       '.pricing-grid .pricing-card',
       '.install-grid .install-card',
+      '.quickstart-card',
       '.faq-list .faq-item'
     ];
     staggerGroups.forEach((selector) => {
       document.querySelectorAll(selector).forEach((el, idx) => {
         el.setAttribute('data-reveal', '');
-        el.style.setProperty('--reveal-delay', `${Math.min(idx * 65, 260)}ms`);
+        el.style.setProperty('--reveal-delay', `${Math.min(idx * 45, 135)}ms`);
         revealTargets.push(el);
       });
     });
@@ -163,14 +164,14 @@
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.12) {
             entry.target.classList.add('is-revealed');
             observer.unobserve(entry.target);
           }
         });
       },
       {
-        threshold: 0.08,
+        threshold: 0.12,
         rootMargin: '0px 0px -40px 0px'
       }
     );
@@ -179,17 +180,151 @@
   }
 
   /* ========================================================================
-     4. Курсорный стеклянный блик на карточках (только ПК)
+     4. Интерактивное превью и пиксельная сетка
      ======================================================================== */
-  if (supportsFinePointer && !prefersReducedMotion) {
-    document.querySelectorAll('.glass-card').forEach((card) => {
-      card.addEventListener('pointermove', (event) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
-        card.style.setProperty('--my', `${event.clientY - rect.top}px`);
+  const dashboard = document.querySelector('.dashboard');
+  const swatches = dashboard.querySelectorAll('[data-swatch]');
+  const streamButton = dashboard.querySelector('.dash-stream');
+
+  swatches.forEach(button => {
+    button.addEventListener('click', () => {
+      dashboard.dataset.theme = button.dataset.swatch;
+      swatches.forEach(swatch => {
+        swatch.setAttribute('aria-pressed', String(swatch === button));
       });
     });
+  });
+
+  streamButton.addEventListener('click', () => {
+    const streaming = dashboard.classList.toggle('is-streaming');
+    streamButton.setAttribute('aria-pressed', String(streaming));
+  });
+
+  const quietPointer = window.matchMedia('(hover: none), (pointer: coarse)');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function enablePixelGrid() {
+    const canvas = document.getElementById('pixel-grid');
+    const context = canvas.getContext('2d');
+    if (!context) return;
+
+    const CELL = 14;
+    const colors = ['#A78BFA', '#38BDF8', '#34D399', '#F59E0B', '#22C55E'];
+    const pixels = new Map();
+    const directions = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+    let columns;
+    let rows;
+    let snakes;
+    let previousCell;
+    let lastFrame;
+    let frame;
+
+    function illuminate(x, y, alpha, color) {
+      const key = y * columns + x;
+      const pixel = pixels.get(key);
+      if (pixel && pixel.alpha > alpha) return;
+      pixels.set(key, {
+        x: x * CELL + 1,
+        y: y * CELL + 1,
+        alpha,
+        color: color ?? pixel?.color ?? colors[Math.floor(Math.random() * colors.length)]
+      });
+    }
+
+    function resetTrail() {
+      previousCell = null;
+    }
+
+    function trail(event) {
+      if (event.pointerType === 'touch') return;
+      const x = Math.floor(event.clientX / CELL);
+      const y = Math.floor(event.clientY / CELL);
+      if (x < 0 || y < 0 || x >= columns || y >= rows) {
+        resetTrail();
+        return;
+      }
+
+      const start = previousCell ?? { x, y };
+      const dx = x - start.x;
+      const dy = y - start.y;
+      const steps = Math.max(Math.abs(dx), Math.abs(dy));
+      for (let i = 1; i < steps; i++) {
+        illuminate(Math.round(start.x + dx * i / steps), Math.round(start.y + dy * i / steps), 0.9);
+      }
+      illuminate(x, y, 0.9);
+      previousCell = { x, y };
+    }
+
+    function advance(snake) {
+      if (Math.random() < 0.2) {
+        const turn = Math.random() < 0.5 ? 1 : 3;
+        snake.direction = (snake.direction + turn) % 4;
+      }
+      const [dx, dy] = directions[snake.direction];
+      snake.x = (snake.x + dx + columns) % columns;
+      snake.y = (snake.y + dy + rows) % rows;
+      illuminate(snake.x, snake.y, 0.32, snake.color);
+    }
+
+    function paint() {
+      const now = performance.now();
+      const dt = (now - lastFrame) / 1000;
+      lastFrame = now;
+      for (const snake of snakes) {
+        if (now >= snake.next) {
+          advance(snake);
+          snake.next = now + 95 + Math.random() * 15;
+        }
+      }
+      for (const [key, pixel] of pixels) {
+        context.clearRect(pixel.x, pixel.y, 12, 12);
+        if (pixel.alpha <= 0) {
+          pixels.delete(key);
+          continue;
+        }
+        context.fillStyle = pixel.color;
+        context.globalAlpha = pixel.alpha;
+        context.fillRect(pixel.x, pixel.y, 12, 12);
+        pixel.alpha -= dt * 0.75;
+      }
+      frame = requestAnimationFrame(paint);
+    }
+
+    function updateGrid() {
+      if (frame !== undefined) cancelAnimationFrame(frame);
+      document.removeEventListener('pointermove', trail);
+      document.documentElement.removeEventListener('pointerleave', resetTrail);
+      resetTrail();
+      pixels.clear();
+      canvas.width = canvas.clientWidth;
+      canvas.height = canvas.clientHeight;
+      if (document.hidden || reducedMotion.matches || !canvas.width || !canvas.height) return;
+
+      columns = Math.ceil(canvas.width / CELL);
+      rows = Math.ceil(canvas.height / CELL);
+      lastFrame = performance.now();
+      snakes = [
+        { x: Math.floor(columns * 0.1), y: Math.floor(rows * 0.3), direction: 1, color: colors[0], next: lastFrame }
+      ];
+      if (!quietPointer.matches) {
+        snakes.push({
+          x: Math.floor(columns * 0.9), y: Math.floor(rows * 0.7),
+          direction: 3, color: colors[1], next: lastFrame + 50
+        });
+        document.addEventListener('pointermove', trail, { passive: true });
+        document.documentElement.addEventListener('pointerleave', resetTrail);
+      }
+      frame = requestAnimationFrame(paint);
+    }
+
+    updateGrid();
+    window.addEventListener('resize', updateGrid);
+    document.addEventListener('visibilitychange', updateGrid);
+    quietPointer.addEventListener?.('change', updateGrid);
+    reducedMotion.addEventListener?.('change', updateGrid);
   }
+
+  enablePixelGrid();
 
   /* ========================================================================
      5. Тост-уведомления
@@ -260,8 +395,22 @@
   }
 
   document.querySelectorAll('[data-copy-link]').forEach((btn) => {
+    const label = btn.querySelector('span');
+    const originalLabel = label?.textContent;
+    let resetTimer;
     btn.addEventListener('click', async () => {
       const ok = await copyText(getShareUrl());
+      if (label) {
+        clearTimeout(resetTimer);
+        btn.classList.toggle('is-copied', ok);
+        label.textContent = ok ? '✓ Ссылка скопирована — отправь себе в Избранное' : originalLabel;
+        if (ok) {
+          resetTimer = setTimeout(() => {
+            btn.classList.remove('is-copied');
+            label.textContent = originalLabel;
+          }, 4000);
+        }
+      }
       showToast(
         ok
           ? 'Ссылка скопирована — отправьте её себе на ПК'
@@ -546,7 +695,7 @@
 
           appendMessage({
             type: 'bot',
-            tag: 'Автовыдача 24/7',
+            tag: 'Автовыдача',
             text: `Привет, ${buyer}! Спасибо за покупку «${item}» за ${formatRub(price)}.\nВаш ключ: ${nextKey.code}\nПроверьте активацию и подтвердите заказ — буду благодарен за отзыв!`
           });
           appendLog(`Выдан ключ ${nextKey.code} · автоподтверждение`);
@@ -735,147 +884,7 @@
   });
 
   /* ========================================================================
-     10. Деликатный новогодний снег (только первый экран Hero, пауза вне зоны видимости)
-     ======================================================================== */
-  const snowCanvas = document.querySelector('[data-hero-snow]');
-
-  if (snowCanvas && !prefersReducedMotion) {
-    const ctx = snowCanvas.getContext('2d');
-    const heroSection = snowCanvas.closest('.hero');
-
-    if (ctx && heroSection) {
-      let width = 0;
-      let height = 0;
-      let flakes = [];
-      let rafId = null;
-      let isHeroVisible = true;
-      let isScrolling = false;
-      let scrollResumeTimer = null;
-
-      function createFlake(randomY = true) {
-        const depth = Math.random();
-        const alpha = 0.14 + depth * 0.34;
-        return {
-          x: Math.random() * width,
-          y: randomY ? Math.random() * height : -8,
-          r: 0.9 + depth * 1.8,
-          vy: 0.18 + depth * 0.42,
-          vx: (Math.random() - 0.5) * 0.14,
-          swayAmp: 0.18 + depth * 0.35,
-          swayFreq: 0.004 + Math.random() * 0.006,
-          phase: Math.random() * Math.PI * 2,
-          color: `rgba(236, 242, 248, ${alpha.toFixed(2)})`
-        };
-      }
-
-      function resizeSnow() {
-        const rect = heroSection.getBoundingClientRect();
-        const dpr = 1;
-        const nextWidth = Math.max(1, Math.floor(rect.width));
-        const nextHeight = Math.max(1, Math.floor(rect.height));
-
-        if (nextWidth === width && nextHeight === height && flakes.length) {
-          return;
-        }
-
-        width = nextWidth;
-        height = nextHeight;
-
-        snowCanvas.width = Math.floor(width * dpr);
-        snowCanvas.height = Math.floor(height * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-        const targetCount = width < 640 ? 18 : 34;
-        flakes = Array.from({ length: targetCount }, () => createFlake(true));
-      }
-
-      function stopSnow() {
-        if (rafId !== null) {
-          cancelAnimationFrame(rafId);
-          rafId = null;
-        }
-      }
-
-      function drawSnow(now) {
-        if (!isHeroVisible || document.hidden || isScrolling) {
-          rafId = null;
-          return;
-        }
-
-        ctx.clearRect(0, 0, width, height);
-
-        for (let i = 0; i < flakes.length; i += 1) {
-          const f = flakes[i];
-          f.y += f.vy;
-          f.x += f.vx + Math.sin(now * f.swayFreq + f.phase) * f.swayAmp * 0.35;
-
-          if (f.y > height + 10) {
-            flakes[i] = createFlake(false);
-            continue;
-          }
-          if (f.x < -10) f.x = width + 10;
-          if (f.x > width + 10) f.x = -10;
-
-          ctx.fillStyle = f.color;
-          ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        rafId = requestAnimationFrame(drawSnow);
-      }
-
-      function startSnow() {
-        if (rafId === null && isHeroVisible && !document.hidden && !isScrolling) {
-          rafId = requestAnimationFrame(drawSnow);
-        }
-      }
-
-      resizeSnow();
-      startSnow();
-
-      window.addEventListener('resize', resizeSnow, { passive: true });
-      window.addEventListener(
-        'scroll',
-        () => {
-          if (!isHeroVisible || document.hidden) return;
-          isScrolling = true;
-          stopSnow();
-          clearTimeout(scrollResumeTimer);
-          scrollResumeTimer = setTimeout(() => {
-            isScrolling = false;
-            startSnow();
-          }, 120);
-        },
-        { passive: true }
-      );
-      document.addEventListener('visibilitychange', () => {
-        if (document.hidden) {
-          stopSnow();
-        } else {
-          startSnow();
-        }
-      });
-
-      if ('IntersectionObserver' in window) {
-        const snowObserver = new IntersectionObserver(
-          (entries) => {
-            isHeroVisible = entries.some((entry) => entry.isIntersecting);
-            if (isHeroVisible && !document.hidden && !isScrolling) {
-              startSnow();
-            } else {
-              stopSnow();
-            }
-          },
-          { threshold: 0.02 }
-        );
-        snowObserver.observe(heroSection);
-      }
-    }
-  }
-
-  /* ========================================================================
-     11. Цели Яндекс Метрики (115206956) без блокировки переходов
+     10. Цели Яндекс Метрики (115206956) без блокировки переходов
      ======================================================================== */
   const isYmDebug = window.location.search.includes('_ym_debug=1');
 
