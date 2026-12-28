@@ -2000,7 +2000,7 @@ main, .site-footer {
 }
 
 .pricing-hint {
-  margin: 11px 0 0;
+  margin: 0 0 12px;
   font-size: 0.8rem;
   color: var(--text-muted);
   text-align: center;
@@ -2115,6 +2115,77 @@ main, .site-footer {
   font-size: 0.81rem;
   color: var(--text-secondary);
   line-height: 1.42;
+}
+
+.mobile-label { display: none; }
+
+@media (max-width: 768px) {
+  .mobile-label { display: inline; }
+  .desktop-label { display: none; }
+}
+
+.network-note {
+  margin: 18px 0 0;
+  font-size: .87rem;
+  color: var(--text-secondary);
+}
+
+.payout-field {
+  margin-top: 12px;
+}
+
+.payout-field select, .browser-picker select {
+  color-scheme: dark;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.payout-field select {
+  padding: 0 6px;
+  font-size: .83rem;
+}
+
+.browser-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.browser-picker select, .browser-picker .copy-chip {
+  min-height: 40px;
+  font-size: .84rem;
+  padding: 6px 10px;
+  border-radius: 9px;
+  max-width: 100%;
+}
+
+.browser-picker select {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-medium);
+}
+
+.browser-picker .copy-chip {
+  margin: 0;
+  justify-content: center;
+  gap: 8px;
+}
+
+.browser-picker .copy-chip::after {
+  content: "";
+  width: 10px;
+  height: 12px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  box-shadow: 3px 3px 0 -1px var(--bg-elevated), 3px 3px 0 currentColor;
+}
+
+.folder-path, .steps-list .pin-steps {
+  display: block;
+  margin: 8px 0;
+  color: var(--text-primary);
+  font-size: .84rem;
 }
 
 .steps-list {

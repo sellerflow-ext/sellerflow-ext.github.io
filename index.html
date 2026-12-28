@@ -20,14 +20,21 @@
   </script>
   <!-- /Yandex.Metrika counter -->
   <meta name="theme-color" content="#07080a">
-  <title>SellerFlow — локальное расширение для продавцов Playerok</title>
-  <meta name="description" content="100% локальное браузерное расширение для продавцов Playerok: аналитика чистой прибыли, автовыдача, склад ключей, автоподнятие лотов, быстрые шаблоны чата и темы Liquid Glass.">
+  <title>SellerFlow — аналитика и автоматизация продаж на Playerok</title>
+  <meta name="description" content="Аналитика Playerok работает 100% локально в браузере. Рассчитайте цену лота, настройте автовыдачу и склад ключей без входа через Telegram-ботов.">
 
-  <!-- Open Graph для предпросмотра в Telegram / YouTube / соцсетях -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="SellerFlow — комбайн для продавцов Playerok">
-  <meta property="og:description" content="Аналитика чистой прибыли, автовыдача, склад ключей и автоподнятие. 100% локально в браузере — ваши куки и токены никогда не покидают ПК.">
-  <meta property="og:image" content="assets/icon.png">
+  <meta property="og:url" content="https://sellerflow-ext.github.io/">
+  <meta property="og:title" content="SellerFlow 2.0 — инструменты продавца Playerok">
+  <meta property="og:description" content="Локальная аналитика, калькулятор «Под прибыль» и автовыдача в открытом браузере. Free 0 ₽ • 7 дней Pro без карты.">
+  <meta property="og:image" content="https://sellerflow-ext.github.io/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SellerFlow 2.0 — аналитика, калькулятор «Под прибыль» и автовыдача для Playerok. Free 0 ₽ • 7 дней Pro без карты">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SellerFlow 2.0 для продавцов Playerok">
+  <meta name="twitter:description" content="Аналитика в браузере, калькулятор «Под прибыль» и автовыдача. Free 0 ₽ • 7 дней Pro без карты.">
+  <meta name="twitter:image" content="https://sellerflow-ext.github.io/assets/og-cover.png">
 
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="apple-touch-icon" href="assets/icon.png">
@@ -47,7 +54,7 @@
       <a href="#top" class="brand" aria-label="SellerFlow — на главную">
         <img src="assets/icon.png" alt="Логотип SellerFlow" class="brand-logo" width="34" height="34">
         <span class="brand-name">SellerFlow</span>
-        <span class="brand-version">v2.0.0</span>
+        <span class="brand-version">v2.0.1</span>
       </a>
 
       <nav class="main-nav" aria-label="Навигация по странице">
@@ -81,15 +88,15 @@
         </h1>
 
         <p class="hero-subtitle">
-          Считайте прибыль с учётом комиссий и буста, выдавайте ключи автоматически и поднимайте лоты по расписанию.
+          Считайте прибыль с учётом комиссий и буста. Автовыдача и автоподнятие работают в фоне, пока открыт браузер, есть интернет и вы вошли в Playerok.
         </p>
 
         <div class="hero-actions">
           <!-- Основные кнопки загрузки -->
           <div class="hero-cta">
             <a
-              href="downloads/sellerflow-chrome-v2.0.0.zip"
-              download="sellerflow-chrome-v2.0.0.zip"
+              href="downloads/sellerflow-chrome-v2.0.1.zip"
+              download="sellerflow-chrome-v2.0.1.zip"
               class="btn btn--primary btn--lg"
               data-open-modal="chrome-install"
             >
@@ -99,8 +106,8 @@
                 <line x1="12" y1="15" x2="12" y2="3"/>
               </svg>
               <span class="btn-stack">
-                <span class="btn-main-label">Скачать для Chrome / Яндекс / Edge / Opera</span>
-                <span class="btn-sub-label">ZIP · v2.0.0 · инструкция на 3 шага</span>
+                <span class="btn-main-label"><span class="desktop-label">Скачать для Chrome, Яндекса, Edge, Opera и Brave</span><span class="mobile-label">Скачать ZIP для ПК</span></span>
+                <span class="btn-sub-label">ZIP · v2.0.1 · инструкция на 3 шага</span>
               </span>
             </a>
 
@@ -117,8 +124,8 @@
                 <path d="M12 3c2.5 1 4 3 4 5.5"/>
               </svg>
               <span class="btn-stack">
-                <span class="btn-main-label">Firefox (Mozilla AMO)</span>
-                <span class="btn-sub-label">Официальный каталог · установка в 1 клик</span>
+                <span class="btn-main-label">Firefox 140+ (Mozilla AMO)</span>
+                <span class="btn-sub-label">Разрешения для Playerok и контейнеров</span>
               </span>
             </a>
           </div>
@@ -143,14 +150,14 @@
         </div>
 
         <p class="trust-strip">
-          <span>0 ₽ базовая навсегда</span> · <span>7 дней Pro без карты</span> · <span>100% локально</span> · <span>v2.0.0</span>
+          <span>0 ₽ базовая навсегда</span> · <span>7 дней Pro без карты</span> · <a class="quickstart-link" href="#security">Аналитика 100% локально</a> · <span>v2.0.1</span>
         </p>
 
         <div class="dashboard" data-theme="graphite" role="group" aria-label="Интерактивный пример дашборда SellerFlow">
           <div class="dash-toolbar">
             <div class="dash-title">
               <span class="window-dots" aria-hidden="true"></span>
-              SellerFlow v2.0.0 · Playerok
+              SellerFlow v2.0.1 · Playerok
             </div>
             <div class="dash-themes" role="group" aria-label="Тема дашборда">
               <button type="button" data-swatch="graphite" title="Графит" aria-label="Графит" aria-pressed="true"></button>
@@ -180,15 +187,16 @@
                 <span style="--bar: 42px">Сб</span>
                 <span style="--bar: 48px">Вс</span>
               </div>
-              <small>С учётом комиссии и расходов на буст</small>
+              <small>Комиссия, буст и пакетный вывод СБП 6% учтены</small>
             </div>
             <div class="dash-panel">
               <h3>Активные модули</h3>
               <dl class="dash-modules">
                 <div><dt>Автовыдача</dt><dd>ON</dd></div>
                 <div><dt>Склад ключей</dt><dd>142 шт.</dd></div>
-                <div><dt>Автоподнятие</dt><dd>стоп-лосс 15%</dd></div>
+                <div><dt>Автоподнятие</dt><dd>Умный стоп-лосс</dd></div>
               </dl>
+              <small>Лимит в ₽ и число поднятий без продаж</small>
               <small data-private>@nova_shop · Подарочная карта</small>
             </div>
             <div class="dash-panel">
@@ -196,9 +204,9 @@
               <div class="dash-calc">
                 <div>Хочу чистыми<strong data-private>500 ₽</strong></div>
                 <span aria-hidden="true">→</span>
-                <div>Цена лота<strong data-private>589 ₽</strong></div>
+                <div>Цена лота<strong data-private>659 ₽</strong></div>
               </div>
-              <small>Комиссия площадки 15% · округление вверх</small>
+              <small>Комиссия 15%, затраты 0 ₽. Отдельный вывод СБП — 6%, минимум 60 ₽. На руки <span data-private>500,15 ₽</span>.</small>
             </div>
           </div>
         </div>
@@ -218,30 +226,34 @@
             </div>
             <div>
               <span class="eyebrow">Главный принцип безопасности</span>
-              <h2 class="section-title section-title--left">Ваши куки и токены никогда не покидают устройство</h2>
+              <h2 class="section-title section-title--left">Заказы и аналитика Playerok — 100% локально в браузере</h2>
             </div>
           </div>
 
           <p class="security-banner__lead">
-            В отличие от облачных ботов, которым нужно отдавать куки или доступ к аккаунту,
-            <strong>SellerFlow работает полностью локально внутри вашего браузера</strong>.
-            Запросы к Playerok идут напрямую с вашего ПК через вашу же активную сессию.
+            Вы входите напрямую на Playerok, без сторонних Telegram-ботов. Расширение работает с вашей активной сессией.
+            Пароли и куки Playerok остаются в браузере и не передаются сторонним сервисам.
           </p>
 
           <div class="security-grid">
             <article class="security-point">
-              <h3>Никаких сторонних серверов</h3>
-              <p>Пароли, куки, токены авторизации, база клиентов и склад ключей хранятся только локально в вашем браузере.</p>
+              <h3>Локальное хранение</h3>
+              <p>История заказов, аналитика и ключи склада хранятся в профиле браузера. Вы сами выбираете, что включить в JSON-бэкап.</p>
             </article>
             <article class="security-point">
               <h3>Прямая работа через Direct API</h3>
-              <p>Автовыдача и уведомления работают в фоне с вашего IP-адреса — без подозрительных входов из чужих дата-центров.</p>
+              <p>Для фоновой работы нужны открытый браузер, интернет и активная сессия Playerok. Вкладку площадки можно закрыть.</p>
             </article>
             <article class="security-point">
               <h3>Прозрачный исходный код</h3>
               <p>Расширение для Chromium устанавливается из обычного ZIP-архива — вы в любой момент можете открыть папку и проверить каждый файл.</p>
             </article>
           </div>
+          <p class="network-note">
+            Для проверки и активации Pro и пробного периода расширение обращается к SellerFlow API без куки и паролей Playerok. Проверка возможна и на Free.
+            Обращение в поддержку отправляется только по вашей команде. В Chromium расширение проверяет версию по файлу version.json на GitHub Pages.
+            <a class="quickstart-link" href="#privacy">Какие данные передаются?</a>
+          </p>
         </div>
       </div>
     </section>
@@ -250,7 +262,7 @@
     <section id="features" class="section">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Функции SellerFlow v2.0.0</span>
+          <span class="eyebrow">Функции SellerFlow v2.0.1</span>
           <h2 class="section-title">От расчёта цены до выдачи заказа</h2>
         </div>
 
@@ -276,7 +288,7 @@
               </div>
             </div>
             <h3>Автовыдача и склад ключей</h3>
-            <p>Привяжите запас ключей к лоту по ID. Защита от дублей и сбоев помогает выдать один ключ на заказ.</p>
+            <p>Привяжите ключи к ID лота. Автовыдача защищает от дублей и работает в фоне при открытом браузере, активной сессии и доступе в интернет.</p>
           </article>
 
           <article class="feature-card glass-card">
@@ -288,7 +300,7 @@
               </div>
             </div>
             <h3>Автоподнятие лотов</h3>
-            <p>Задайте расписание и точный стоп-лосс. Когда расходы достигнут лимита, автоматические поднятия остановятся.</p>
+            <p>Умный стоп-лосс автоподнятия ограничивает расходы в ₽ и число поднятий без продаж. Для работы в фоне нужны открытый браузер, интернет и активная сессия.</p>
           </article>
 
           <article class="feature-card glass-card">
@@ -363,8 +375,8 @@
                 </svg>
               </div>
             </div>
-            <h3>100% локально</h3>
-            <p>Расширение работает в браузере без облаков. Данные сессии Playerok остаются на вашем устройстве.</p>
+            <h3>Локальная аналитика</h3>
+            <p>Заказы и расчёты остаются в браузере. Входите напрямую в Playerok без передачи пароля и куки сторонним сервисам.</p>
           </article>
         </div>
 
@@ -404,7 +416,7 @@
                 <span class="tag tag--pro">Pro</span>
               </div>
               <ul class="specs-list">
-                <li><strong>Direct API в фоне</strong> — автоподтверждение, первое сообщение, напоминания и автоответы на отзывы 1–5 ★ без открытой вкладки Playerok.</li>
+                <li><strong>Direct API в фоне</strong> — автоподтверждение, первое сообщение, напоминания и автоответы на отзывы 1–5 ★ при открытом браузере, активной сессии Playerok и доступе в интернет.</li>
                 <li><strong>Склад ключей</strong> — 1 строка на заказ, свои тексты под каждый лот, пуш о низком остатке и автопауза при 0 ключей.</li>
                 <li><strong>Анонимный режим «Невидимка»</strong> — блокирует запрос <code class="inline-code">markChatAsRead</code> прямо в браузере + удобный мини-индикатор в углу чата.</li>
                 <li><strong>Автоответчик «Отошёл / Сплю»</strong> с настройкой кулдауна на покупателя — отвечает только на новые сообщения (старые чаты и ЧС не трогает).</li>
@@ -422,7 +434,7 @@
                 <li><strong>Ночной комфорт</strong> — приглушение ярких баннеров и обложек лотов (возвращает полную яркость при наведении).</li>
                 <li><strong>Обои под стеклом везде, включая Чаты:</strong> 5 встроенных фонов или загрузка своей картинки (JPG/PNG/WebP) с ползунками <strong>Blur</strong> и затемнения.</li>
                 <li><strong>Звуки заказов:</strong> 5 синтезированных сигналов (Касса, Кристалл, Кибер-сигнал, Ночная маримба, 8-bit) или свой файл <strong>MP3 / WAV / OGG до 500 КБ</strong>.</li>
-                <li><strong>Синхронизация и рефералка:</strong> перенос Pro между браузерами и +7 дней Pro обоим за приглашённого друга.</li>
+                <li><strong>Подписка и бонусы:</strong> перенос Pro по ключу или аккаунту и +7 дней Pro обоим за приглашённого друга.</li>
               </ul>
             </div>
           </div>
@@ -489,6 +501,13 @@
                   <input type="number" class="sandbox-input mono" data-sandbox-price value="390" min="10" max="999999" step="10" inputmode="numeric">
                 </label>
               </div>
+              <label class="sandbox-field payout-field">
+                <span>Вывод через СБП · комиссия Playerok 10%, затраты 0 ₽</span>
+                <select class="sandbox-input" data-sandbox-payout>
+                  <option value="batch">Пакетный вывод · 6%</option>
+                  <option value="single">Отдельный вывод · 6%, мин. 60 ₽</option>
+                </select>
+              </label>
             </div>
 
             <!-- Кнопки событий заказа -->
@@ -566,8 +585,8 @@
               <div class="demo-metrics">
                 <div class="demo-metric-card">
                   <span class="demo-metric-label">Чистыми с заказа</span>
-                  <strong class="demo-metric-value mono" data-demo-profit>~330 ₽</strong>
-                  <span class="demo-metric-sub" data-demo-profit-note>минус 10% площадка и 6% СБП</span>
+                  <strong class="demo-metric-value mono" data-demo-profit aria-live="polite">329,94 ₽</strong>
+                  <span class="demo-metric-sub" data-demo-profit-note>Пакетный вывод · Playerok 10%, СБП 6%</span>
                 </div>
                 <div class="demo-metric-card">
                   <span class="demo-metric-label">Склад ключей</span>
@@ -648,32 +667,32 @@
                 <span class="pricing-amount mono">149 ₽</span>
                 <span class="pricing-period">/мес · 30 дней по ключу</span>
               </div>
-              <p class="pricing-note">Все функции Free, продвинутая автоматизация и «Разведка продавца».</p>
+              <p class="pricing-note">Все функции Free и «Разведка продавца». Для автовыдачи и автоподнятия нужны открытый браузер, активная сессия Playerok и интернет.</p>
             </div>
 
             <ul class="check-list check-list--pro">
               <li><strong>Автовыдача (Direct API):</strong> автоподтверждение, первое сообщение, напоминания, автоответы на отзывы 1–5 ★ (даже при закрытой вкладке Playerok)</li>
               <li><strong>Склад ключей:</strong> привязка к лотам, 1 строка на заказ, свои тексты, уведомление о низком остатке и автопауза при 0</li>
-              <li><strong>Автоподнятие лотов:</strong> расписание 6 / 12 / 24 ч или свой интервал, связка со складом и точный стоп-лосс</li>
+              <li><strong>Автоподнятие лотов:</strong> расписание 6 / 12 / 24 ч или свой интервал, связка со складом, лимит в ₽ и число поднятий без продаж</li>
               <li><strong>Режим «Невидимка»:</strong> блокировка <code class="inline-code">markChatAsRead</code> и чтение чатов без статуса «Прочитано»</li>
               <li><strong>Автоответчик и защита:</strong> статус «Отошёл / Сплю» с кулдауном на покупателя и Чёрный список</li>
               <li><strong>«Разведка продавца»:</strong> анализ продаж и оборота лотов, профилей продавцов и категорий в 1 клик</li>
               <li><strong>Расширенные темы, Spotlight и Aurora.</strong> Свои обои под стеклом, затемнение баннеров и звуки заказов</li>
-              <li><strong>Бонусы и синхронизация:</strong> перенос подписки между браузерами, рефералка (+7 дней обоим) и +7 дней Pro за найденный баг</li>
+              <li><strong>Подписка и бонусы:</strong> перенос Pro по ключу или аккаунту, рефералка (+7 дней обоим) и +7 дней Pro за найденный баг</li>
             </ul>
 
             <div class="pricing-card__footer">
+              <p class="pricing-hint">
+                Полученный ключ введите вручную в разделе «Подписка Pro». Валюта и комиссия зависят от способа оплаты на FunPay. Проверьте итоговую сумму перед оплатой.
+              </p>
               <a
                 href="https://funpay.com/lots/offer?id=84923999"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn btn--primary btn--block"
               >
-                Купить Pro-ключ на FunPay (автовыдача)
+                Купить Pro-ключ на FunPay
               </a>
-              <p class="pricing-hint">
-                Пробные 7 дней включаются сразу в расширении. Купить ключ можно здесь или прямо из вкладки «Подписка Pro».
-              </p>
             </div>
           </article>
         </div>
@@ -687,7 +706,7 @@
           <span class="eyebrow">Запуск за 1 минуту</span>
           <h2 class="section-title">Установка на компьютер</h2>
           <p class="section-desc">
-            Выберите ваш браузер. После установки откройте Playerok — панель SellerFlow появится автоматически.
+            После установки войдите в Playerok. Откройте меню расширений (иконка пазла) → закрепите SellerFlow → нажмите на иконку и откройте «Аналитика» → пройдите 30-секундный гайд и загрузите продажи.
           </p>
         </div>
 
@@ -695,48 +714,55 @@
           <!-- CHROME / YANDEX / EDGE / OPERA -->
           <article class="install-card glass-card">
             <div class="install-card__head">
-              <h3>Chrome, Яндекс Браузер, Edge, Opera</h3>
-              <span class="mono install-meta">ZIP · v2.0.0</span>
+              <h3>Chrome, Яндекс Браузер, Edge, Opera, Brave</h3>
+              <span class="mono install-meta">ZIP · v2.0.1</span>
             </div>
 
-            <ol class="steps-list">
+            <ol class="steps-list" data-install-steps>
               <li>
                 <span class="step-num">1</span>
                 <div>
-                  <strong>Скачайте и распакуйте архив</strong>
-                  <p>Распакуйте архив <code class="inline-code">sellerflow-chrome-v2.0.0.zip</code> в постоянную папку, например <code class="inline-code">C:\SellerFlow</code>, и не удаляйте её после установки.</p>
+                  <strong>Распакуйте ZIP в постоянную папку</strong>
+                  <p>Выбирайте папку, внутри которой сразу лежит файл <code class="inline-code">manifest.json</code> (не внешнюю обёртку). Сохраните её после установки.</p>
+                  <code class="folder-path">📁 SellerFlow → manifest.json</code>
                 </div>
               </li>
               <li>
                 <span class="step-num">2</span>
                 <div>
                   <strong>Откройте страницу расширений</strong>
-                  <p>
-                    Вставьте в адресную строку
-                    <button type="button" class="copy-chip mono" data-copy-text="chrome://extensions" title="Нажмите, чтобы скопировать">
-                      chrome://extensions
-                    </button>
-                    (для Яндекс — <code class="inline-code">browser://extensions</code>, для Opera — <code class="inline-code">opera://extensions</code>) и включите <strong>«Режим разработчика»</strong>.
-                  </p>
+                  <div class="browser-picker">
+                    <select aria-label="Ваш браузер" data-browser>
+                      <option value="chrome://extensions">Chrome</option>
+                      <option value="browser://extensions">Яндекс Браузер</option>
+                      <option value="edge://extensions">Edge</option>
+                      <option value="opera://extensions">Opera</option>
+                      <option value="brave://extensions">Brave</option>
+                    </select>
+                    <button class="copy-chip mono" type="button" data-copy-text="chrome://extensions">chrome://extensions</button>
+                  </div>
+                  <p>Нажмите на адрес, чтобы скопировать его. Вставьте в адресную строку новой вкладки и включите «Режим разработчика».</p>
                 </div>
               </li>
               <li>
                 <span class="step-num">3</span>
                 <div>
-                  <strong>Загрузите папку с расширением</strong>
-                  <p>Нажмите <strong>«Загрузить распакованное расширение»</strong> и выберите распакованную папку <code class="inline-code">C:\SellerFlow</code>.</p>
+                  <strong>Нажмите «Загрузить распакованное расширение»</strong>
+                  <p>Выберите папку с manifest.json и войдите в Playerok.</p>
+                  <p class="pin-steps">🧩 Расширения → SellerFlow → 📌 Закрепить</p>
+                  <p>Нажмите на иконку SellerFlow → «Аналитика» → пройдите гайд за 30 секунд → «Загрузить все продажи».</p>
                 </div>
               </li>
             </ol>
 
             <div class="install-card__actions">
               <a
-                href="downloads/sellerflow-chrome-v2.0.0.zip"
-                download="sellerflow-chrome-v2.0.0.zip"
+                href="downloads/sellerflow-chrome-v2.0.1.zip"
+                download="sellerflow-chrome-v2.0.1.zip"
                 class="btn btn--primary"
                 data-open-modal="chrome-install"
               >
-                Скачать для Chromium (v2.0.0)
+                <span class="desktop-label">Скачать для Chromium (v2.0.1)</span><span class="mobile-label">Скачать ZIP для ПК</span>
               </a>
               <button type="button" class="btn btn--outline" data-open-modal="chrome-install">
                 Открыть инструкцию
@@ -747,12 +773,12 @@
           <!-- FIREFOX -->
           <article class="install-card glass-card">
             <div class="install-card__head">
-              <h3>Mozilla Firefox</h3>
+              <h3>Mozilla Firefox 140+</h3>
               <span class="mono install-meta">Mozilla AMO · Официально</span>
             </div>
 
             <p class="install-card__desc">
-              Официальная одобренная страница в каталоге Mozilla Add-ons — установка в один клик без ручной настройки.
+              Установите расширение из Mozilla Add-ons. Разрешения нужны для работы с Playerok и контейнерами Firefox. Куки Playerok не отправляются на сторонние серверы.
             </p>
 
             <ul class="amo-perks">
@@ -770,7 +796,7 @@
               </li>
               <li>
                 <strong>Общая подписка Pro</strong>
-                <span>Ключ и настройки синхронизируются между Firefox и браузерами на Chromium.</span>
+                <span>Pro переносится по ключу или аккаунту. Настройки, аналитику и склады перенесите вручную за 5 секунд через JSON-бэкап с ключами склада или без них.</span>
               </li>
             </ul>
 
@@ -806,16 +832,16 @@
             <span class="quickstart-step mono">01</span>
             <h3>Установите расширение</h3>
             <p>
-              Для Firefox — в 1 клик из <a href="https://addons.mozilla.org/addon/sellerflow/" target="_blank" rel="noopener noreferrer" class="quickstart-link">каталога Mozilla</a>.
-              Для Chrome, Яндекс, Edge и Opera — распакуйте архив в постоянную папку и загрузите в «Расширения».
+              Для Firefox 140+ — в 1 клик из <a href="https://addons.mozilla.org/addon/sellerflow/" target="_blank" rel="noopener noreferrer" class="quickstart-link">каталога Mozilla</a>.
+              Для Chrome, Яндекс Браузера, Edge, Opera и Brave — распакуйте архив в постоянную папку и загрузите в «Расширения».
             </p>
           </li>
 
           <li class="quickstart-card glass-card">
             <span class="quickstart-step mono">02</span>
-            <h3>Откройте Playerok</h3>
+            <h3>Закрепите SellerFlow</h3>
             <p>
-              Перейдите на <code class="inline-code">playerok.com</code> и убедитесь, что вы вошли в свой аккаунт продавца — расширение работает прямо через вашу локальную сессию.
+              Войдите в аккаунт продавца на Playerok. Нажмите на пазл в панели браузера и закрепите SellerFlow.
             </p>
           </li>
 
@@ -823,15 +849,15 @@
             <span class="quickstart-step mono">03</span>
             <h3>Загрузите продажи</h3>
             <p>
-              Откройте панель SellerFlow, перейдите в раздел <strong>«📊 Аналитика»</strong> и нажмите <strong>«Загрузить все продажи»</strong> — история, чистая прибыль с учётом комиссий и графики построятся автоматически.
+              Нажмите на иконку SellerFlow и откройте «Аналитика». Пройдите 30-секундный гайд и нажмите «Загрузить все продажи».
             </p>
           </li>
 
           <li class="quickstart-card glass-card">
             <span class="quickstart-step mono">04</span>
-            <h3>Включите нужные модули</h3>
+            <h3>Проверьте прибыль</h3>
             <p>
-              При желании укажите себестоимость товаров и активируйте инструменты под ваш магазин: шаблоны чата, автовыдачу, Склад ключей и автоподнятие.
+              Укажите себестоимость и расходы на буст. Выберите способ вывода и сравните расчёт с суммой, которую получили за заказ.
             </p>
           </li>
         </ol>
@@ -847,35 +873,36 @@
         </div>
 
         <div class="faq-list">
-          <article class="faq-item glass-card">
+          <article class="faq-item glass-card" id="privacy">
             <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>Это точно безопасно? Расширение отправляет мои куки или пароль на сервер?</span>
+              <span>Какие данные остаются в браузере и куда обращается SellerFlow?</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </button>
             <div class="faq-panel" hidden>
               <p>
-                Нет. SellerFlow работает на 100% локально в вашем браузере. Ваши куки, пароли, токены сессии Playerok,
-                история чатов и ключи со Склада никогда не покидают ваше устройство. Для Pro-подписки проверяется только статус вашего одноразового ключа.
+                Заказы и аналитика Playerok обрабатываются 100% локально. Расширение обращается к Playerok напрямую и не передаёт сторонним сервисам куки или пароль. Для входа не нужны Telegram-боты.<br><br>
+                <strong>Лицензия.</strong> Даже при первом запуске Free расширение обращается к SellerFlow API для проверки или активации Pro и пробного периода. Запрос содержит идентификатор установки, а при наличии — данные аккаунта (ID и имя), токен лицензии, реферальный код и версию расширения.<br><br>
+                <strong>Поддержка.</strong> Обращение уходит в поддержку SellerFlow, только когда вы нажимаете кнопку отправки.<br><br>
+                <strong>Обновления.</strong> В Chromium расширение запрашивает файл version.json на GitHub Pages, чтобы сравнить версии.
               </p>
             </div>
           </article>
 
           <article class="faq-item glass-card">
             <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>Автовыдача будет работать, если закрыть вкладку Playerok?</span>
+              <span>Продолжат ли работать автовыдача и автоподнятие, если закрыть Playerok?</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </button>
             <div class="faq-panel" hidden>
               <p>
-                Да. В Pro-версии автовыдача работает через Direct API в фоновом процессе расширения — вкладку Playerok
-                держать открытой не нужно, достаточно чтобы был запущен сам браузер на ПК и был доступ в интернет.
+                Вкладку можно закрыть. Автовыдача и автоподнятие работают в фоне, пока компьютер включён, браузер открыт, есть интернет и активна сессия Playerok. При выключенном ПК автоматизация останавливается.
               </p>
             </div>
           </article>
 
           <article class="faq-item glass-card">
             <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>Почему версию для Chrome / Яндекс / Edge / Opera нужно ставить из ZIP?</span>
+              <span>Почему версию для Chrome / Яндекс / Edge / Opera / Brave нужно ставить из ZIP?</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </button>
             <div class="faq-panel" hidden>
@@ -894,20 +921,19 @@
             <div class="faq-panel" hidden>
               <p>
                 Карта не нужна и автосписаний нет. Пробные 7 дней активируются прямо в расширении. Если решите продлить,
-                просто покупаете одноразовый ключ на 30 дней за 149 ₽ на FunPay (автовыдача) и вводите его во вкладке «Подписка Pro».
+                просто покупаете одноразовый ключ на 30 дней за 149 ₽ на FunPay и вручную вводите его во вкладке «Подписка Pro».
               </p>
             </div>
           </article>
 
           <article class="faq-item glass-card">
             <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>Можно ли пользоваться Pro в двух браузерах или получить дни бесплатно?</span>
+              <span>Как перенести Pro и данные в другой браузер?</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </button>
             <div class="faq-panel" hidden>
               <p>
-                Да, в SellerFlow Pro встроена синхронизация подписки между браузерами. Также действует реферальная программа
-                (+7 дней Pro обоим за друга) и бонус +7 дней Pro за сообщение о найденном баге.
+                Подписку Pro перенесите по ключу или аккаунту. Настройки, аналитика и склады переносятся отдельно за 5 секунд. Экспортируйте JSON-бэкап в старом браузере и импортируйте в новом. При экспорте выберите, включать ли ключи склада.
               </p>
             </div>
           </article>
@@ -920,8 +946,8 @@
         <div class="glass-card final-panel">
           <h2 class="section-title" id="final-title">Попробуйте SellerFlow за 30 секунд — бесплатно и без карты</h2>
           <div class="hero-cta">
-            <a class="btn btn--lg btn--primary" href="downloads/sellerflow-chrome-v2.0.0.zip"
-              download="sellerflow-chrome-v2.0.0.zip" data-open-modal="chrome-install">Скачать Chrome ZIP</a>
+            <a class="btn btn--lg btn--primary" href="downloads/sellerflow-chrome-v2.0.1.zip"
+              download="sellerflow-chrome-v2.0.1.zip" data-open-modal="chrome-install"><span class="desktop-label">Скачать Chrome ZIP</span><span class="mobile-label">Скачать ZIP для ПК</span></a>
             <a class="btn btn--lg btn--glass" href="https://addons.mozilla.org/addon/sellerflow/"
               target="_blank" rel="noopener noreferrer" data-firefox-link>Установить из Firefox AMO</a>
           </div>
@@ -944,7 +970,7 @@
       </div>
 
       <div class="footer-links">
-        <a href="downloads/sellerflow-chrome-v2.0.0.zip" download="sellerflow-chrome-v2.0.0.zip" data-open-modal="chrome-install">Chromium ZIP (v2.0.0)</a>
+        <a href="downloads/sellerflow-chrome-v2.0.1.zip" download="sellerflow-chrome-v2.0.1.zip" data-open-modal="chrome-install"><span class="desktop-label">Chromium ZIP (v2.0.1)</span><span class="mobile-label">ZIP для ПК</span></a>
         <a href="https://addons.mozilla.org/addon/sellerflow/" target="_blank" rel="noopener noreferrer" data-firefox-link>Firefox AMO</a>
         <a href="https://funpay.com/lots/offer?id=84923999" target="_blank" rel="noopener noreferrer">Купить Pro (FunPay)</a>
         <button type="button" class="footer-link-btn" data-copy-link>Скопировать ссылку</button>
@@ -960,8 +986,8 @@
     <div class="modal-dialog glass-card">
       <div class="modal-header">
         <div>
-          <span class="eyebrow">Chrome · Яндекс · Edge · Opera</span>
-          <h3 id="chrome-modal-title">Установка v2.0.0 за 3 шага</h3>
+          <span class="eyebrow">Chrome · Яндекс · Edge · Opera · Brave</span>
+          <h3 id="chrome-modal-title">Установка v2.0.1 за 3 шага</h3>
         </div>
         <button type="button" class="icon-btn" data-close-modal aria-label="Закрыть окно">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -976,44 +1002,16 @@
           Если загрузка архива не началась автоматически, нажмите кнопку скачивания внизу окна.
         </p>
 
-        <ol class="steps-list steps-list--compact">
-          <li>
-            <span class="step-num">1</span>
-            <div>
-              <strong>Распакуйте ZIP-архив в постоянную папку</strong>
-              <p>Распакуйте архив <code class="inline-code">sellerflow-chrome-v2.0.0.zip</code> в постоянную папку, например <code class="inline-code">C:\SellerFlow</code>, и не удаляйте её после установки.</p>
-            </div>
-          </li>
-          <li>
-            <span class="step-num">2</span>
-            <div>
-              <strong>Откройте страницу расширений и «Режим разработчика»</strong>
-              <p>
-                Скопируйте адрес
-                <button type="button" class="copy-chip mono" data-copy-text="chrome://extensions">chrome://extensions</button>
-                (для Яндекс — <button type="button" class="copy-chip mono" data-copy-text="browser://extensions">browser://extensions</button>,
-                для Opera — <button type="button" class="copy-chip mono" data-copy-text="opera://extensions">opera://extensions</button>),
-                вставьте в новую вкладку и включите <strong>«Режим разработчика»</strong>.
-              </p>
-            </div>
-          </li>
-          <li>
-            <span class="step-num">3</span>
-            <div>
-              <strong>Нажмите «Загрузить распакованное расширение»</strong>
-              <p>Выберите папку <code class="inline-code">C:\SellerFlow</code>. Готово — откройте <code class="inline-code">playerok.com</code> и загрузите историю продаж в «📊 Аналитике».</p>
-            </div>
-          </li>
-        </ol>
+        <div data-modal-steps></div>
       </div>
 
       <div class="modal-footer">
         <a
-          href="downloads/sellerflow-chrome-v2.0.0.zip"
-          download="sellerflow-chrome-v2.0.0.zip"
+          href="downloads/sellerflow-chrome-v2.0.1.zip"
+          download="sellerflow-chrome-v2.0.1.zip"
           class="btn btn--primary"
         >
-          Скачать ZIP ещё раз (v2.0.0)
+          <span class="desktop-label">Скачать ZIP ещё раз (v2.0.1)</span><span class="mobile-label">Скачать ZIP для ПК ещё раз</span>
         </a>
         <button type="button" class="btn btn--outline" data-close-modal>Понятно</button>
       </div>

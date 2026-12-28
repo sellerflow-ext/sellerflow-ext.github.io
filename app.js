@@ -109,6 +109,9 @@
       if (!target) return;
 
       event.preventDefault();
+      if (href === '#privacy') {
+        target.querySelector('[aria-expanded="false"]')?.click();
+      }
       const headerOffset = headerEl ? headerEl.offsetHeight + 16 : 80;
       const targetY =
         href === '#top'
@@ -373,7 +376,9 @@
     textarea.style.position = 'fixed';
     textarea.style.top = '-9999px';
     textarea.style.opacity = '0';
-    document.body.appendChild(textarea);
+    const previousFocus = document.activeElement;
+    const container = previousFocus.closest('[role="dialog"]') || document.body;
+    container.appendChild(textarea);
     textarea.select();
 
     let copied = false;
@@ -382,7 +387,8 @@
     } catch (_) {
       copied = false;
     } finally {
-      document.body.removeChild(textarea);
+      textarea.remove();
+      previousFocus.focus({ preventScroll: true });
     }
     return copied;
   }
@@ -400,6 +406,7 @@
     let resetTimer;
     btn.addEventListener('click', async () => {
       const ok = await copyText(getShareUrl());
+      if (ok) trackMetrikaGoal('copy_pc_link');
       if (label) {
         clearTimeout(resetTimer);
         btn.classList.toggle('is-copied', ok);
@@ -417,6 +424,32 @@
           : 'Не удалось скопировать. Скопируйте адрес из строки браузера'
       );
     });
+  });
+
+  const modalSteps = document.querySelector('[data-install-steps]').cloneNode(true);
+  modalSteps.classList.add('steps-list--compact');
+  document.querySelector('[data-modal-steps]').replaceWith(modalSteps);
+
+  const browserSelectors = document.querySelectorAll('[data-browser]');
+  function selectBrowser(address) {
+    browserSelectors.forEach(select => {
+      select.value = address;
+      const copy = select.parentElement.querySelector('[data-copy-text]');
+      copy.dataset.copyText = address;
+      copy.textContent = address;
+      copy.setAttribute('aria-label', 'Скопировать ' + address);
+    });
+  }
+
+  const browsers = [
+    [/YaBrowser\//, 'browser://extensions'],
+    [/Edg\//, 'edge://extensions'],
+    [/OPR\//, 'opera://extensions']
+  ];
+  const detected = browsers.find(([pattern]) => pattern.test(navigator.userAgent));
+  selectBrowser(navigator.brave ? 'brave://extensions' : detected?.[1] ?? 'chrome://extensions');
+  browserSelectors.forEach(select => {
+    select.addEventListener('change', () => selectBrowser(select.value));
   });
 
   document.querySelectorAll('[data-copy-text]').forEach((btn) => {
@@ -437,6 +470,7 @@
     const buyerInput = demoRoot.querySelector('[data-sandbox-buyer]');
     const itemInput = demoRoot.querySelector('[data-sandbox-item]');
     const priceInput = demoRoot.querySelector('[data-sandbox-price]');
+    const payout = demoRoot.querySelector('[data-sandbox-payout]');
     const clearBtn = demoRoot.querySelector('[data-sandbox-clear]');
     const actionBtns = Array.from(demoRoot.querySelectorAll('[data-sandbox-action]'));
     const reviewBtns = Array.from(demoRoot.querySelectorAll('[data-sandbox-review]'));
@@ -471,12 +505,14 @@
       const item = (itemInput && itemInput.value.trim()) || 'Steam Key · Global Edition';
       const rawPrice = priceInput ? Number(priceInput.value) : 390;
       const price = Number.isFinite(rawPrice) && rawPrice > 0 ? Math.round(rawPrice) : 390;
-      const net = Math.max(0, Math.round(price * 0.9 * 0.94));
+      const balance = price * 0.9;
+      const fee = Math.max(balance * 0.06, payout.value === 'single' ? 60 : 0);
+      const net = Math.round((balance - fee) * 100) / 100;
       return { buyer, item, price, net };
     }
 
     function formatRub(value) {
-      return `${value.toLocaleString('ru-RU')} ₽`;
+      return `${value.toLocaleString('ru-RU', { minimumFractionDigits: Number.isInteger(value) ? 0 : 2 })} ₽`;
     }
 
     function getNowTime() {
@@ -508,12 +544,15 @@
       if (itemPreviewEl) itemPreviewEl.textContent = `${item} · ${formatRub(price)}`;
 
       if (profitEl) {
-        profitEl.textContent = confirmed ? `+${formatRub(net)}` : `~${formatRub(net)}`;
-        profitEl.classList.toggle('is-ok', confirmed);
+        profitEl.textContent = formatRub(net);
+        profitEl.classList.toggle('is-ok', confirmed && net >= 0);
+        profitEl.classList.toggle('is-warn', net < 0);
       }
 
-      if (profitNoteEl && !confirmed) {
-        profitNoteEl.textContent = 'минус 10% площадка и 6% СБП';
+      if (profitNoteEl) {
+        profitNoteEl.textContent = payout.value === 'single'
+          ? 'Отдельный вывод · Playerok 10%, СБП 6% (мин. 60 ₽)'
+          : 'Пакетный вывод · Playerok 10%, СБП 6%';
       }
     }
 
@@ -727,10 +766,7 @@
           text: `${buyer} подтвердил получение заказа «${item}»`
         });
         syncPreview(true);
-        if (profitNoteEl) {
-          profitNoteEl.textContent = 'зачислено чистыми по сделке';
-        }
-        appendLog(`Заказ подтверждён · чистая прибыль +${formatRub(net)}`);
+        appendLog(`Заказ подтверждён · чистая прибыль ${formatRub(net)} · ${payout.selectedOptions[0].textContent}`);
 
         scheduleBotReply('SellerFlow фиксирует прибыль и благодарит...', () => {
           appendMessage({
@@ -779,7 +815,7 @@
       }, 450);
     }
 
-    [buyerInput, itemInput, priceInput].forEach((input) => {
+    [buyerInput, itemInput, priceInput, payout].forEach((input) => {
       if (input) {
         input.addEventListener('input', () => syncPreview(false));
       }
@@ -810,45 +846,44 @@
      8. Модальное окно установки Chrome
      ======================================================================== */
   const chromeModal = document.getElementById('chrome-install-modal');
-  let lastFocusedEl = null;
+  const background = document.querySelectorAll('.site-header, main, .site-footer');
+  const closeButton = chromeModal.querySelector('button[data-close-modal]');
+  const lastButton = chromeModal.querySelector('.modal-footer button[data-close-modal]');
+  let opener;
 
-  function openModal(modal) {
-    if (!modal) return;
-    lastFocusedEl = document.activeElement;
-    modal.hidden = false;
+  function openModal(trigger) {
+    opener = trigger;
+    chromeModal.hidden = false;
     document.body.classList.add('modal-open');
-
-    const closeBtn = modal.querySelector('[data-close-modal]');
-    if (closeBtn) {
-      closeBtn.focus();
-    }
+    background.forEach(element => { element.inert = true; });
+    chromeModal.querySelector('.modal-dialog').scrollTop = 0;
+    closeButton.focus({ preventScroll: true });
   }
 
-  function closeModal(modal) {
-    if (!modal || modal.hidden) return;
-    modal.hidden = true;
+  function closeModal() {
+    chromeModal.hidden = true;
+    background.forEach(element => { element.inert = false; });
     document.body.classList.remove('modal-open');
-
-    if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
-      lastFocusedEl.focus();
-    }
+    opener?.focus({ preventScroll: true });
   }
 
-  document.querySelectorAll('[data-open-modal="chrome-install"]').forEach((trigger) => {
-    trigger.addEventListener('click', () => {
-      openModal(chromeModal);
-    });
+  document.querySelectorAll('[data-open-modal="chrome-install"]').forEach(trigger => {
+    trigger.addEventListener('click', () => openModal(trigger));
   });
-
-  if (chromeModal) {
-    chromeModal.querySelectorAll('[data-close-modal]').forEach((closer) => {
-      closer.addEventListener('click', () => closeModal(chromeModal));
-    });
-  }
-
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && chromeModal && !chromeModal.hidden) {
-      closeModal(chromeModal);
+  chromeModal.querySelectorAll('[data-close-modal]').forEach(button => {
+    button.addEventListener('click', closeModal);
+  });
+  chromeModal.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeModal();
+    } else if (event.key === 'Tab') {
+      const first = event.shiftKey ? lastButton : closeButton;
+      const last = event.shiftKey ? closeButton : lastButton;
+      if (document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     }
   });
 
@@ -882,6 +917,10 @@
       panel.setAttribute('aria-hidden', String(!willOpen));
     });
   });
+
+  if (location.hash === '#privacy') {
+    document.querySelector('#privacy .faq-trigger').click();
+  }
 
   /* ========================================================================
      10. Цели Яндекс Метрики (115206956) без блокировки переходов
