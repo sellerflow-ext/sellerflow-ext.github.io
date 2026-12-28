@@ -630,7 +630,7 @@
   }
 
   function initProfitCalculator(root) {
-    // Алгоритм #sf-lot-calc в SellerFlow 2.0.1. Для обеих кнопок вывода ставки совпадают.
+    // Алгоритм #sf-lot-calc в SellerFlow 2.0.2. Для обеих кнопок вывода ставки совпадают.
     const PAYOUT_RATES = {
       sbp: { rate: 0.06, min: 60, fixed: 0 },
       card_ru: { rate: 0.06, min: 60, fixed: 0 }
