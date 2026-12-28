@@ -1,8 +1,9 @@
 (() => {
   'use strict';
 
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const quietPointer = window.matchMedia('(hover: none), (pointer: coarse)');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
 
   /* ========================================================================
      1. Полоса прогресса скролла + состояние шапки
@@ -75,7 +76,7 @@
      2. Плавный анимированный скролл по якорным ссылкам (easeOutCubic)
      ======================================================================== */
   function smoothScrollTo(targetY, duration = 680) {
-    if (prefersReducedMotion) {
+    if (reducedMotion.matches) {
       window.scrollTo(0, targetY);
       return;
     }
@@ -88,7 +89,7 @@
 
     function step(now) {
       const elapsed = now - startTime;
-      const t = Math.min(elapsed / duration, 1);
+      const t = reducedMotion.matches ? 1 : Math.min(elapsed / duration, 1);
       const eased = 1 - Math.pow(1 - t, 3);
       window.scrollTo(0, startY + distance * eased);
 
@@ -128,14 +129,16 @@
   /* ========================================================================
      3. Каскадное появление блоков при скролле (Scroll Reveal)
      ======================================================================== */
-  if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+  if (!reducedMotion.matches && 'IntersectionObserver' in window) {
     const revealTargets = [];
 
     const singleSelectors = [
       '.section-head',
       '.security-banner',
       '.specs-wrap',
+      '.glass-compare',
       '.demo-shell',
+      '.profit-calc',
       '.final-panel',
       '.site-footer .footer-inner'
     ];
@@ -180,6 +183,11 @@
     );
 
     revealTargets.forEach((el) => observer.observe(el));
+    reducedMotion.addEventListener?.('change', () => {
+      if (!reducedMotion.matches) return;
+      observer.disconnect();
+      document.documentElement.classList.remove('js-reveal-ready');
+    });
   }
 
   /* ========================================================================
@@ -188,23 +196,135 @@
   const dashboard = document.querySelector('.dashboard');
   const swatches = dashboard.querySelectorAll('[data-swatch]');
   const streamButton = dashboard.querySelector('.dash-stream');
+  const hero = dashboard.closest('.hero');
+  const soundButton = dashboard.querySelector('[data-ui-sound]');
+
+  // Тихий отклик только по явному действию пользователя.
+  const AudioEngine = window.AudioContext || window.webkitAudioContext;
+  let audio;
+  soundButton.hidden = !AudioEngine;
+  function playClick(frequency = 670) {
+    if (!audio || audio.state !== 'running' || soundButton.getAttribute('aria-pressed') !== 'true') return;
+    const now = audio.currentTime;
+    const tone = audio.createOscillator();
+    const gain = audio.createGain();
+    tone.frequency.setValueAtTime(frequency, now);
+    tone.frequency.exponentialRampToValueAtTime(frequency * 0.7, now + 0.055);
+    gain.gain.setValueAtTime(0, now);
+    gain.gain.linearRampToValueAtTime(0.028, now + 0.004);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.065);
+    tone.connect(gain).connect(audio.destination);
+    tone.start(now);
+    tone.stop(now + 0.07);
+  }
+
+  soundButton.addEventListener('click', async () => {
+    const enable = soundButton.getAttribute('aria-pressed') !== 'true';
+    try {
+      if (enable) {
+        audio ??= new AudioEngine();
+        await audio.resume();
+      } else {
+        await audio.suspend();
+      }
+      soundButton.setAttribute('aria-pressed', String(enable));
+      soundButton.title = enable ? 'Выключить звук интерфейса' : 'Включить звук интерфейса';
+      if (enable) playClick();
+    } catch {
+      soundButton.hidden = true;
+      showToast('Браузер не разрешил воспроизведение звука');
+    }
+  });
+
+  // Линии создаются один раз. При смене палитры браузер перекрашивает весь слой через CSS.
+  hero.querySelectorAll('.hero-waves g').forEach((group, side) => {
+    for (let i = 0; i < 34; i++) {
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      const y = i * 5;
+      const bend = side ? 50 : 0;
+      path.setAttribute('d', `M-10 ${66 + y + bend} C155 ${310 - y}, 240 ${80 + y * 2}, 445 ${315 + bend} S670 500, 740 460`);
+      path.setAttribute('opacity', String(0.08 + 0.23 * (1 - i / 34)));
+      group.appendChild(path);
+    }
+  });
+
+  function applyTheme(button) {
+    dashboard.dataset.theme = button.dataset.swatch;
+    dashboard.querySelector('.theme-name').textContent = button.title;
+    swatches.forEach(swatch => swatch.setAttribute('aria-pressed', String(swatch === button)));
+    const style = getComputedStyle(dashboard);
+    const accent = style.getPropertyValue('--accent').trim();
+    const tint = style.getPropertyValue('--tint').trim();
+    hero.style.setProperty('--hero-accent', accent);
+    hero.style.setProperty('--hero-tint', tint);
+    setPixelPalette?.(accent, tint);
+  }
 
   swatches.forEach(button => {
     button.addEventListener('click', () => {
-      dashboard.dataset.theme = button.dataset.swatch;
-      swatches.forEach(swatch => {
-        swatch.setAttribute('aria-pressed', String(swatch === button));
-      });
+      applyTheme(button);
+      playClick(760);
     });
   });
 
   streamButton.addEventListener('click', () => {
     const streaming = dashboard.classList.toggle('is-streaming');
     streamButton.setAttribute('aria-pressed', String(streaming));
+    dashboard.querySelectorAll('[data-private], .bar-tip').forEach(el => {
+      el.setAttribute('aria-hidden', String(streaming));
+    });
+    dashboard.querySelector('[data-private-status]').textContent = streaming ? 'Данные скрыты' : 'Данные видны';
+    playClick(streaming ? 460 : 650);
   });
 
-  const quietPointer = window.matchMedia('(hover: none), (pointer: coarse)');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // Координаты берём относительно неподвижной рамки только один раз за кадр.
+  function trackPointer(element, draw, reset) {
+    let frame, x, y;
+    function clear() {
+      cancelAnimationFrame(frame);
+      frame = null;
+      reset();
+    }
+    element.addEventListener('pointermove', event => {
+      if (event.pointerType === 'touch' || !finePointer.matches || reducedMotion.matches) return;
+      x = event.clientX;
+      y = event.clientY;
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = null;
+        const rect = element.getBoundingClientRect();
+        draw(x - rect.left, y - rect.top, rect);
+      });
+    }, { passive: true });
+    ['pointerleave', 'pointercancel', 'focusin'].forEach(name => element.addEventListener(name, clear));
+    reducedMotion.addEventListener?.('change', clear);
+    finePointer.addEventListener?.('change', clear);
+  }
+
+  trackPointer(dashboard.parentElement, (x, y, rect) => {
+    dashboard.style.transform = `rotateX(${(0.5 - y / rect.height) * 4}deg) rotateY(${(x / rect.width - 0.5) * 5}deg)`;
+  }, () => dashboard.style.removeProperty('transform'));
+
+  document.querySelectorAll('.feature-card, .pricing-card, .install-card, .quickstart-card').forEach(card => {
+    card.classList.add('spotlight');
+    trackPointer(card, (x, y) => {
+      card.style.setProperty('--spot-x', x + 'px');
+      card.style.setProperty('--spot-y', y + 'px');
+      card.classList.add('is-lit');
+    }, () => card.classList.remove('is-lit'));
+  });
+
+  const proCard = document.querySelector('.pricing-card--pro');
+  if ('IntersectionObserver' in window) {
+    let visible = false;
+    const updateBeam = () => proCard.classList.toggle('in-view', visible && !document.hidden);
+    const beamObserver = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      updateBeam();
+    });
+    beamObserver.observe(proCard);
+    document.addEventListener('visibilitychange', updateBeam);
+  }
 
   function enablePixelGrid() {
     const canvas = document.getElementById('pixel-grid');
@@ -212,7 +332,7 @@
     if (!context) return;
 
     const CELL = 14;
-    const colors = ['#A78BFA', '#38BDF8', '#34D399', '#F59E0B', '#22C55E'];
+    let colors;
     const pixels = new Map();
     const directions = [[1, 0], [0, 1], [-1, 0], [0, -1]];
     let columns;
@@ -320,14 +440,18 @@
       frame = requestAnimationFrame(paint);
     }
 
-    updateGrid();
     window.addEventListener('resize', updateGrid);
     document.addEventListener('visibilitychange', updateGrid);
     quietPointer.addEventListener?.('change', updateGrid);
     reducedMotion.addEventListener?.('change', updateGrid);
+    return (accent, tint) => {
+      colors = [tint, accent, accent + 'c0', tint + 'b0', accent + '88'];
+      updateGrid();
+    };
   }
 
-  enablePixelGrid();
+  const setPixelPalette = enablePixelGrid();
+  applyTheme(dashboard.querySelector('[data-swatch][aria-pressed="true"]'));
 
   /* ========================================================================
      5. Тост-уведомления
@@ -462,8 +586,213 @@
   });
 
   /* ========================================================================
-     7. Интерактивная песочница «Проверить в чате»
+     7. Сравнение тем, калькулятор и песочница
      ======================================================================== */
+  function initComparison(figure) {
+    const stage = figure.querySelector('.compare-stage');
+    const range = stage.querySelector('.compare-range');
+    const original = stage.querySelector('.market');
+    const glass = original.cloneNode(true);
+    glass.classList.add('market--glass');
+    original.after(glass);
+
+    function render() {
+      stage.style.setProperty('--split', range.value + '%');
+      range.setAttribute('aria-valuetext', 'До ' + range.value + '%, после ' + (100 - range.value) + '%');
+    }
+    function move(event) {
+      const rect = stage.getBoundingClientRect();
+      range.valueAsNumber = Math.max(0, Math.min(100, Math.round(100 * (event.clientX - rect.left) / rect.width)));
+      render();
+    }
+    // Указатель работает на всей сцене. Для клавиатуры и скринридеров оставляем нативный range.
+    let touchStartX;
+    stage.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || event.button !== 0) return;
+      range.focus({ preventScroll: true });
+      stage.setPointerCapture(event.pointerId);
+      touchStartX = event.pointerType === 'touch' ? event.clientX : null;
+      if (touchStartX === null) move(event);
+    });
+    stage.addEventListener('pointermove', event => {
+      if (!event.isPrimary || !stage.hasPointerCapture(event.pointerId)) return;
+      // Не сдвигаем шторку в начале вертикальной прокрутки.
+      if (touchStartX !== null && Math.abs(event.clientX - touchStartX) < 6) return;
+      touchStartX = null;
+      move(event);
+    });
+    stage.addEventListener('pointerup', event => {
+      if (event.isPrimary && stage.hasPointerCapture(event.pointerId)) move(event);
+    });
+    // При pointerup или pointercancel браузер сам освобождает захват.
+    range.addEventListener('input', render);
+    render();
+  }
+
+  function initProfitCalculator(root) {
+    // Алгоритм #sf-lot-calc в SellerFlow 2.0.1. Для обеих кнопок вывода ставки совпадают.
+    const PAYOUT_RATES = {
+      sbp: { rate: 0.06, min: 60, fixed: 0 },
+      card_ru: { rate: 0.06, min: 60, fixed: 0 }
+    };
+    const PRO_PRICE = 149;
+
+    function parseCalcNumber(value) {
+      const raw = String(value ?? '').trim().replace(/\s+/g, '').replace(/₽$/, '').replace(',', '.');
+      if (!/^\d+(?:\.\d{1,4})?$/.test(raw)) return NaN;
+      const n = Number(raw);
+      return Number.isSafeInteger(Math.round(n * 10000)) ? n : NaN;
+    }
+
+    function lotProfit(price, feePct, cost, boost, method, batch) {
+      const pFee = price * (feePct / 100);
+      const onBalance = price - pFee;
+      const percent = onBalance * method.rate;
+      const wFee = onBalance <= 0 ? 0 : batch ? percent : Math.max(method.min, percent + method.fixed);
+      const net = onBalance - wFee - cost - boost;
+      return { pFee, onBalance, wFee, net };
+    }
+
+    function targetPrice(target, feePct, cost, boost, method, batch) {
+      const required = target + cost + boost;
+      if (!required || feePct >= 100) return 0;
+      const balance = Math.max(batch ? 0 : required + method.min,
+        (required + (batch ? 0 : method.fixed)) / (1 - method.rate));
+      let price = Math.ceil(balance / (1 - feePct / 100));
+      const units = n => Math.round(n * 10000);
+      const meetsTarget = p => units(lotProfit(p, feePct, cost, boost, method, batch).net) >= units(target);
+      if (Number.isSafeInteger(price) && meetsTarget(price - 1)) price--;
+      while (Number.isSafeInteger(price) && !meetsTarget(price)) price++;
+      return Number.isSafeInteger(price) ? price : 0;
+    }
+
+    const form = root.querySelector('form');
+    const fields = form.elements;
+    const ranges = form.querySelectorAll('[data-range]');
+    const presets = form.querySelectorAll('[data-boost]');
+    const error = form.querySelector('.calc-error');
+    const result = Object.fromEntries(Array.from(root.querySelectorAll('[data-result]'), el => [el.dataset.result, el]));
+    const summary = root.querySelectorAll('[data-summary]');
+    const copy = root.querySelector('[data-copy-price]');
+    const output = root.querySelector('output');
+    const rubles = new Intl.NumberFormat('ru-RU');
+    const hours = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 });
+    const plural = new Intl.PluralRules('ru-RU');
+    const orderWords = { one: 'заказ', few: 'заказа', many: 'заказов' };
+    const formatRub = n => rubles.format(Math.round(n) || 0) + ' ₽';
+    const expense = n => (Math.round(n) > 0 ? '−' : '') + formatRub(n);
+    let shownPrice, priceFrame, announceTimer;
+
+    function showPrice(price) {
+      cancelAnimationFrame(priceFrame);
+      copy.dataset.price = String(price);
+      const from = shownPrice;
+      const start = performance.now();
+      function draw(now) {
+        const t = reducedMotion.matches || document.hidden || from == null || from === price
+          ? 1 : Math.min(1, Math.max(0, (now - start) / 180));
+        shownPrice = t === 1 ? price : from + (price - from) * (1 - (1 - t) ** 3);
+        result.price.textContent = formatRub(shownPrice);
+        if (t < 1) priceFrame = requestAnimationFrame(draw);
+      }
+      draw(start);
+    }
+
+    function showError(message) {
+      cancelAnimationFrame(priceFrame);
+      shownPrice = null;
+      error.textContent = message;
+      error.hidden = false;
+      copy.disabled = true;
+      delete copy.dataset.price;
+      output.value = '';
+      for (const item of Object.values(result)) item.textContent = '—';
+      for (const item of summary) item.textContent = '—';
+    }
+
+    function update() {
+      clearTimeout(announceTimer);
+      const values = {};
+      for (const key of ['target', 'cost', 'boost', 'orders', 'minutes', 'fee']) {
+        values[key] = parseCalcNumber(fields[key].value);
+        const invalid = !Number.isFinite(values[key]) || (key === 'orders' && !Number.isInteger(values[key]));
+        if (key !== 'fee') fields[key].setAttribute('aria-invalid', String(invalid));
+      }
+      const { target, cost, boost, orders, minutes, fee } = values;
+      const method = PAYOUT_RATES[fields.payout.value];
+      const batch = fields.mode.value === 'batch';
+      form.querySelector('[data-fee-note]').textContent = batch
+        ? '6% от баланса без минимума на каждый заказ.'
+        : '6% от баланса, минимум 60 ₽ за вывод.';
+      root.querySelector('[data-payout-name]').textContent = fields.payout.value === 'sbp' ? 'СБП' : 'на карту РФ';
+      for (const range of ranges) {
+        const value = values[range.dataset.range];
+        if (!Number.isFinite(value)) continue;
+        range.value = value;
+        range.style.setProperty('--progress', (range.valueAsNumber / range.max * 100) + '%');
+      }
+      presets.forEach(btn => btn.setAttribute('aria-pressed', String(Number(btn.dataset.boost) === boost)));
+      if (!Object.values(values).every(Number.isFinite) || !Number.isInteger(orders)) {
+        showError('Введите неотрицательные числа, например 1 200,50. Количество заказов должно быть целым.');
+        return;
+      }
+
+      const price = targetPrice(target, fee, cost, boost, method, batch);
+      if (!price && target + cost + boost > 0) {
+        showError('Слишком большая сумма.');
+        return;
+      }
+      const { pFee, onBalance, wFee, net } = lotProfit(price, fee, cost, boost, method, batch);
+      const needed = net > 0 ? Math.ceil(PRO_PRICE / net) : 0;
+      const savedHours = orders * minutes / 60;
+      const monthlyProfit = orders * net - PRO_PRICE;
+      error.hidden = true;
+      copy.disabled = false;
+      showPrice(price);
+      result.fee.textContent = expense(pFee);
+      result.balance.textContent = formatRub(onBalance);
+      result.withdraw.textContent = expense(wFee);
+      result.expenses.textContent = expense(cost + boost);
+      result.net.textContent = formatRub(net);
+      result.margin.textContent = (price > 0 ? Math.round((net / price) * 100) : 0) + '%';
+      result.payback.textContent = needed
+        ? rubles.format(needed) + ' ' + orderWords[plural.select(needed)]
+        : 'Нет прибыли';
+      result.hours.textContent = savedHours > 0 && savedHours < 0.01 ? '< 0,01 ч' : hours.format(savedHours) + ' ч';
+      result.month.textContent = formatRub(monthlyProfit);
+      result.month.classList.toggle('is-negative', monthlyProfit < 0);
+      for (const item of summary) {
+        item.textContent = item.dataset.summary === 'price' ? formatRub(price) : result[item.dataset.summary].textContent;
+      }
+      announceTimer = setTimeout(() => {
+        output.value = 'Цена лота ' + formatRub(price) + '. Чистая прибыль ' + formatRub(net)
+          + '. Для покрытия Pro — ' + result.payback.textContent + '. Экономия ' + result.hours.textContent + '.';
+      }, 300);
+    }
+
+    form.addEventListener('submit', event => event.preventDefault());
+    form.addEventListener('input', event => {
+      const input = event.target;
+      if (input.dataset.range) fields[input.dataset.range].value = input.value;
+      if (input.type === 'radio') playClick();
+      update();
+    });
+    presets.forEach(btn => btn.addEventListener('click', () => {
+      fields.boost.value = btn.dataset.boost;
+      update();
+      playClick();
+    }));
+    copy.addEventListener('click', async () => {
+      const price = copy.dataset.price;
+      showToast(await copyText(price) ? 'Цена скопирована' : 'Цена для копирования — ' + price + ' ₽');
+    });
+    update();
+  }
+
+  initComparison(document.querySelector('[data-compare]'));
+  initProfitCalculator(document.querySelector('[data-profit-calc]'));
+
+  // Состояние чата и расчёт для тестового заказа независимы от формы цены.
   const demoRoot = document.querySelector('[data-demo]');
 
   if (demoRoot) {
@@ -667,7 +996,7 @@
     }
 
     function scheduleBotReply(typingLabel, callback, delay = 480) {
-      if (prefersReducedMotion) {
+      if (reducedMotion.matches) {
         callback();
         return;
       }

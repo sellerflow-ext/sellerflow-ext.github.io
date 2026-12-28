@@ -61,6 +61,7 @@
         <a href="#security">Безопасность</a>
         <a href="#features">Функции</a>
         <a href="#demo">Песочница</a>
+        <a href="#profit-calc">Калькулятор</a>
         <a href="#pricing">Free и Pro</a>
         <a href="#install">Установка</a>
         <a href="#quickstart">Быстрый старт</a>
@@ -68,7 +69,14 @@
       </nav>
 
       <div class="header-actions">
-        <a href="#install" class="btn btn--sm btn--primary">Установить</a>
+        <a class="telegram-link" href="https://t.me/sellerflow_ext" target="_blank" rel="noopener noreferrer" aria-label="SellerFlow в Telegram" title="Канал SellerFlow в Telegram">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path id="telegram-plane" d="M21.7 4.3c-.3-.4-.8-.5-1.6-.2L2.9 10.8c-1.3.5-1.3 1.2-.1 1.6l4.5 1.4 10.6-6.6c.5-.3.8-.1.4.3l-8.5 7.7-.3 4.3c.5 0 .7-.2 1-.5l2.2-2.1 4.6 3.4c.9.5 1.5.2 1.7-.8l2.9-13.8c.1-.6.1-1.1-.2-1.4Z"/>
+          </svg>
+        </a>
+        <a href="#install" class="btn btn--sm btn--primary">Установить
+          <svg class="btn-icon-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+        </a>
       </div>
     </div>
   </header>
@@ -76,19 +84,25 @@
   <main id="top">
     <!-- HERO -->
     <section class="hero section">
+      <svg class="hero-waves" viewBox="0 0 1440 540" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <g class="wave-left"></g>
+        <g class="wave-right" transform="translate(1440 0) scale(-1 1)"></g>
+      </svg>
       <div class="container hero-inner">
-        <div class="hero-badge glass-pill">
+        <a class="hero-badge glass-pill" href="#glass-compare">
           <span class="status-dot" aria-hidden="true"></span>
-          <span>Расширение для продавцов Playerok</span>
-        </div>
+          <span>SellerFlow 2.0</span> <span class="badge-divider"></span> Liquid Glass на Playerok
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
+        </a>
 
         <h1 class="hero-title">
-          Автоматизация и чистая прибыль<br>
-          для продавцов Playerok
+          Аналитика и автоматизация<br>
+          продаж на <span>Playerok</span>
         </h1>
 
         <p class="hero-subtitle">
-          Считайте прибыль с учётом комиссий и буста. Автовыдача и автоподнятие работают в фоне, пока открыт браузер, есть интернет и вы вошли в Playerok.
+          Расширение для продавцов, которое считает чистую прибыль,
+          выдаёт ключи и автоматически поднимает лоты.
         </p>
 
         <div class="hero-actions">
@@ -100,15 +114,17 @@
               class="btn btn--primary btn--lg"
               data-open-modal="chrome-install"
             >
-              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                <polyline points="7 10 12 15 17 10"/>
-                <line x1="12" y1="15" x2="12" y2="3"/>
+              <svg class="browser-mark" viewBox="0 0 32 32" aria-hidden="true">
+                <circle cx="16" cy="16" r="15" fill="#16a05d"/>
+                <path d="M3 8a15 15 0 0 1 26 0H16l-6.6 12Z" fill="#e84135"/>
+                <path d="M29 8a15 15 0 0 1-13 23l6.9-12L16 8Z" fill="#fbbc04"/>
+                <circle cx="16" cy="16" r="7.1" fill="#2783f7" stroke="#fff" stroke-width="1.7"/>
               </svg>
               <span class="btn-stack">
-                <span class="btn-main-label"><span class="desktop-label">Скачать для Chrome, Яндекса, Edge, Opera и Brave</span><span class="mobile-label">Скачать ZIP для ПК</span></span>
-                <span class="btn-sub-label">ZIP · v2.0.1 · инструкция на 3 шага</span>
+                <span class="btn-main-label"><span class="desktop-label">Скачать для Chrome</span><span class="mobile-label">ZIP для ПК</span></span>
+                <span class="btn-sub-label"><span class="desktop-label">ZIP · Яндекс, Edge, Opera и Brave</span><span class="mobile-label">Chrome и другие</span></span>
               </span>
+              <svg class="btn-icon-sm" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>
             </a>
 
             <a
@@ -118,98 +134,114 @@
               class="btn btn--glass btn--lg"
               data-firefox-link
             >
-              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <circle cx="12" cy="12" r="9"/>
-                <path d="M15.5 8.5c-1.5-1.5-4.5-1.2-5.8.7-1.1 1.6-.7 4 1 5.1 1.7 1.1 4.1.6 5.1-1.1"/>
-                <path d="M12 3c2.5 1 4 3 4 5.5"/>
+              <svg class="browser-mark" viewBox="0 0 32 32" aria-hidden="true">
+                <defs>
+                  <linearGradient id="flame" x2=".4" y2="1"><stop stop-color="#ffde42"/><stop offset=".5" stop-color="#ff7424"/><stop offset=".85" stop-color="#f03c53"/><stop offset="1" stop-color="#c43cd7"/></linearGradient>
+                  <linearGradient id="globe" x2="0" y2="1"><stop stop-color="#4124c6"/><stop offset="1" stop-color="#c13df3"/></linearGradient>
+                </defs>
+                <circle cx="15" cy="18" r="11" fill="url(#globe)"/>
+                <path fill="url(#flame)" d="M18 0c-.3 6 11 8 8 18 0-5-4-8-7-9 8 10-4 17-10 10 3 1 5-3 8-1-1-4-4-3-5-5l3-2-5-1-3-5-1 5-3-2C-4 20 5 31 16 31c10 0 16-8 15-17l-2 3C30 8 21 5 18 0Z"/>
               </svg>
               <span class="btn-stack">
-                <span class="btn-main-label">Firefox 140+ (Mozilla AMO)</span>
-                <span class="btn-sub-label">Разрешения для Playerok и контейнеров</span>
+                <span class="btn-main-label"><span class="desktop-label">Установить в Firefox</span><span class="mobile-label">Firefox 140+</span></span>
+                <span class="btn-sub-label">Mozilla Add-ons<span class="desktop-label"> · Firefox 140+</span></span>
               </span>
+              <svg class="btn-icon-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
             </a>
           </div>
 
-          <!-- Удобный блок для посетителей с телефона (YouTube Shorts) -->
-          <div class="mobile-handoff glass-card">
-            <div class="mobile-handoff__text">
-              <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <rect x="7" y="2" width="10" height="20" rx="2"/>
-                <line x1="11" y1="18" x2="13" y2="18"/>
-              </svg>
-              <span>Открыли сайт с телефона?</span>
-            </div>
+          <div class="mobile-handoff">
             <button type="button" class="btn btn--outline btn--sm" data-copy-link aria-live="polite">
               <svg class="btn-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <rect x="9" y="9" width="13" height="13" rx="2"/>
                 <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
               </svg>
-              <span>Скопировать ссылку на ПК</span>
+              <span>Скопировать ссылку для ПК</span>
             </button>
           </div>
         </div>
 
         <p class="trust-strip">
-          <span>0 ₽ базовая навсегда</span> · <span>7 дней Pro без карты</span> · <a class="quickstart-link" href="#security">Аналитика 100% локально</a> · <span>v2.0.1</span>
+          <span>Free навсегда</span><span>7 дней Pro без карты</span>
+          <a href="#security"><span class="desktop-label">Локальная аналитика</span><span class="mobile-label">Локально</span></a>
         </p>
 
-        <div class="dashboard" data-theme="graphite" role="group" aria-label="Интерактивный пример дашборда SellerFlow">
-          <div class="dash-toolbar">
-            <div class="dash-title">
-              <span class="window-dots" aria-hidden="true"></span>
-              SellerFlow v2.0.1 · Playerok
-            </div>
-            <div class="dash-themes" role="group" aria-label="Тема дашборда">
-              <button type="button" data-swatch="graphite" title="Графит" aria-label="Графит" aria-pressed="true"></button>
-              <button type="button" data-swatch="oled" title="OLED" aria-label="OLED" aria-pressed="false"></button>
-              <button type="button" data-swatch="sapphire" title="Сапфир" aria-label="Сапфир" aria-pressed="false"></button>
-              <button type="button" data-swatch="carbon" title="Карбон" aria-label="Карбон" aria-pressed="false"></button>
-              <button type="button" data-swatch="amethyst" title="Аметист" aria-label="Аметист" aria-pressed="false"></button>
-            </div>
-            <button type="button" class="dash-stream" aria-pressed="false">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/>
-                <path class="dash-slash" d="M3 3l18 18"/>
-              </svg>
-              Режим стримера
-            </button>
-          </div>
-          <div class="dash-panels">
-            <div class="dash-panel">
-              <h3>Чистая прибыль за 7 дней</h3>
-              <strong class="dash-total" data-private>+48 250 ₽</strong>
-              <div class="dash-bars" aria-hidden="true">
-                <span style="--bar: 16px">Пн</span>
-                <span style="--bar: 25px">Вт</span>
-                <span style="--bar: 20px">Ср</span>
-                <span style="--bar: 34px">Чт</span>
-                <span style="--bar: 28px">Пт</span>
-                <span style="--bar: 42px">Сб</span>
-                <span style="--bar: 48px">Вс</span>
+        <div class="dash-stage">
+          <div class="dashboard" data-theme="graphite" role="group" aria-label="Интерактивный пример дашборда SellerFlow">
+            <div class="dash-toolbar">
+              <div class="dash-title">
+                <span class="window-dots" aria-hidden="true"></span>
+                SellerFlow <span class="dash-version">v2.0.1</span>
               </div>
-              <small>Комиссия, буст и пакетный вывод СБП 6% учтены</small>
-            </div>
-            <div class="dash-panel">
-              <h3>Активные модули</h3>
-              <dl class="dash-modules">
-                <div><dt>Автовыдача</dt><dd>ON</dd></div>
-                <div><dt>Склад ключей</dt><dd>142 шт.</dd></div>
-                <div><dt>Автоподнятие</dt><dd>Умный стоп-лосс</dd></div>
-              </dl>
-              <small>Лимит в ₽ и число поднятий без продаж</small>
-              <small data-private>@nova_shop · Подарочная карта</small>
-            </div>
-            <div class="dash-panel">
-              <h3>Калькулятор «Под прибыль»</h3>
-              <div class="dash-calc">
-                <div>Хочу чистыми<strong data-private>500 ₽</strong></div>
-                <span aria-hidden="true">→</span>
-                <div>Цена лота<strong data-private>659 ₽</strong></div>
+              <button type="button" class="dash-sound" data-ui-sound aria-label="Звук интерфейса" title="Включить звук интерфейса" aria-pressed="false">
+                <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M11 4 5 9H2v6h3l6 5Z"/><path class="sound-off" d="m16 10 5 5m0-5-5 5"/><path class="sound-on" d="M15 8q4 4 0 8m3-11q7 7 0 14"/>
+                </svg>
+              </button>
+              <div class="dash-themes" role="group" aria-label="Тема дашборда">
+                <span class="theme-name" aria-hidden="true">Графит</span>
+                <button type="button" data-swatch="graphite" title="Графит" aria-label="Графит" aria-pressed="true"></button>
+                <button type="button" data-swatch="oled" title="OLED" aria-label="OLED" aria-pressed="false"></button>
+                <button type="button" data-swatch="sapphire" title="Сапфир" aria-label="Сапфир" aria-pressed="false"></button>
+                <button type="button" data-swatch="carbon" title="Карбон" aria-label="Карбон" aria-pressed="false"></button>
+                <button type="button" data-swatch="amethyst" title="Аметист" aria-label="Аметист" aria-pressed="false"></button>
               </div>
-              <small>Комиссия 15%, затраты 0 ₽. Отдельный вывод СБП — 6%, минимум 60 ₽. На руки <span data-private>500,15 ₽</span>.</small>
+              <button type="button" class="dash-stream" aria-pressed="false">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/>
+                  <path class="dash-slash" d="M3 3l18 18"/>
+                </svg>
+                Режим стримера
+              </button>
             </div>
+            <div class="dash-panels">
+              <div class="dash-panel">
+                <h3>
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 16h16M4 12V9m6 3V5m6 7V2"/></svg>
+                  Чистая прибыль <span>7 дней</span>
+                </h3>
+                <strong class="dash-total" data-private><span>+48 250 ₽</span></strong>
+                <div class="dash-bars" role="group" aria-label="Пример прибыли за неделю">
+                  <span tabindex="0" style="--bar: 19px">Пн<span class="bar-tip">3 500 ₽</span></span>
+                  <span tabindex="0" style="--bar: 32px">Вт<span class="bar-tip">5 800 ₽</span></span>
+                  <span tabindex="0" style="--bar: 24px">Ср<span class="bar-tip">4 450 ₽</span></span>
+                  <span tabindex="0" style="--bar: 43px">Чт<span class="bar-tip">7 800 ₽</span></span>
+                  <span tabindex="0" style="--bar: 35px">Пт<span class="bar-tip">6 350 ₽</span></span>
+                  <span tabindex="0" style="--bar: 52px">Сб<span class="bar-tip">9 450 ₽</span></span>
+                  <span tabindex="0" style="--bar: 60px">Вс<span class="bar-tip">10 900 ₽</span></span>
+                </div>
+                <small>Учтены комиссии, буст и пакетный вывод через СБП (6%)</small>
+              </div>
+              <div class="dash-panel">
+                <h3>
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="6" height="6" rx="1.5"/><rect x="12" y="2" width="6" height="6" rx="1.5"/><rect x="2" y="12" width="6" height="6" rx="1.5"/><rect x="12" y="12" width="6" height="6" rx="1.5"/></svg>
+                  Активные модули
+                </h3>
+                <dl class="dash-modules">
+                  <div><dt>Автовыдача</dt><dd class="module-live">Включена</dd></div>
+                  <div><dt>Склад ключей</dt><dd>142 шт.</dd></div>
+                  <div><dt>Автоподнятие</dt><dd>Умный стоп-лосс</dd></div>
+                </dl>
+                <small data-private><span>@nova_shop · Подарочная карта</span></small>
+              </div>
+              <div class="dash-panel">
+                <h3>
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="1.5" width="14" height="17" rx="3"/><path d="M7 6h6m-6 5h.1m2.9 0h.1m2.9 0h.1m-6 3h.1m2.9 0h.1m2.9 0h.1"/></svg>
+                  Калькулятор «Под прибыль»
+                </h3>
+                <div class="dash-calc">
+                  <div>Хочу чистыми<strong data-private><span>500 ₽</span></strong></div>
+                  <span aria-hidden="true">→</span>
+                  <div>Цена лота<strong data-private><span>659 ₽</span></strong></div>
+                </div>
+                <small>Playerok 15%, затраты 0 ₽. Разовый вывод СБП 6% (мин. 60 ₽). На руки <span data-private><span>500,15 ₽</span></span>.</small>
+                <a class="dash-more" href="#profit-calc">Рассчитать свою цену <span aria-hidden="true">↓</span></a>
+              </div>
+            </div>
+            <span class="sr-only" role="status" data-private-status></span>
           </div>
         </div>
+        <p class="dash-note">Для работы в фоне нужны открытый браузер, интернет и активная сессия Playerok.</p>
       </div>
     </section>
 
@@ -442,6 +474,89 @@
       </div>
     </section>
 
+    <!-- Одна карточка лота, две темы. SVG используется в обоих слоях. -->
+    <section id="glass-compare" class="section" aria-labelledby="compare-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">До / После</span>
+          <h2 class="section-title" id="compare-title">Liquid Glass на Playerok</h2>
+          <p class="section-desc">Потяните за разделитель, чтобы сравнить обычный вид лота и тему SellerFlow 2.0.</p>
+        </div>
+
+        <svg width="0" height="0" class="cover-art" aria-hidden="true">
+          <defs>
+            <linearGradient id="sky" x2=".2" y2="1"><stop stop-color="#141042"/><stop offset=".48" stop-color="#662fc2"/><stop offset=".78" stop-color="#ef64ad"/><stop offset="1" stop-color="#240857"/></linearGradient>
+            <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffe6a5"/><stop offset=".7" stop-color="#ff888c"/><stop offset="1" stop-color="#e947c0"/></linearGradient>
+            <linearGradient id="ridge" x2="0" y2="1"><stop stop-color="#66289b"/><stop offset="1" stop-color="#120f4a"/></linearGradient>
+            <pattern id="stars" width="109" height="62" patternUnits="userSpaceOnUse">
+              <path stroke="#e9dcff" stroke-linecap="round" d="M19 15h.7M74 28h.5M41 55h.2M95 6h.2M15 48h.2"/>
+            </pattern>
+          </defs>
+          <symbol id="gift-art" viewBox="0 0 480 290">
+            <path fill="url(#sky)" d="M0 0h480v290H0z"/>
+            <path fill="url(#stars)" d="M0 0h480v180H0z"/>
+            <circle cx="333" cy="138" r="83" fill="url(#sun)"/>
+            <path stroke="#ee74ae" stroke-width="4" d="M249 139h168m-168 13h168m-168 13h168m-168 12h168"/>
+            <path fill="#a444b3" d="m0 87 115 52 44-16 73 47 26-16 44 26 82-29 50 16 46-32v155H0Z"/>
+            <path fill="url(#ridge)" d="M0 87 80 163 114 146 211 200 276 176 317 202 377 160 405 172 480 103V290H0Z"/>
+            <path fill="#171039" d="m0 131 92 70 64-27 90 49 71-21 36 9 127-72v151H0Z"/>
+            <path fill="#0c0a2c" d="m0 175 150 59 168-22 162 22v56H0Z"/>
+            <path stroke="#bb78ff" opacity=".48" d="M0 245h480M0 258h480M0 278h480M-20 290l237-54m-148 54 168-54m-60 54 82-54m16 54 8-54m98 54-67-54m176 54-142-54"/>
+            <path fill="#fff" d="m386 35 2 7 7 2-7 2-2 7-2-7-7-2 7-2Zm-213 4 1 5 5 1-5 1-1 5-1-5-5-1 5-1Z"/>
+            <g transform="translate(36 40)" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round">
+              <path d="M13 4h17c7 0 10 8 12 20 1 9-4 12-10 6l-6-6H17l-6 6C5 36 0 33 1 24 3 12 6 4 13 4Z"/>
+              <path d="M9 15h8m-4-4v8m15-3h.1m5-4h.1"/>
+            </g>
+            <text x="34" y="132" fill="#fff" font-family="Arial,sans-serif" font-size="44" font-weight="bold" letter-spacing="-1.5">GIFT CARD</text>
+            <text x="38" y="159" fill="#fff" font-family="Arial,sans-serif" font-size="14" letter-spacing="4">DIGITAL EDITION</text>
+          </symbol>
+        </svg>
+
+        <figure class="glass-compare" data-compare>
+          <div class="compare-labels" aria-hidden="true">
+            <span>До</span><span>После · SellerFlow</span>
+          </div>
+          <div class="compare-stage">
+            <div class="market" aria-hidden="true">
+              <div class="market-header">
+                <strong>Playerok</strong>
+                <span class="market-search">
+                  <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg>
+                  Поиск по товарам
+                </span>
+                <span>Мои продажи</span>
+                <span class="market-avatar">N</span>
+              </div>
+              <div class="listing">
+                <div class="listing-image">
+                  <svg viewBox="0 0 480 290" preserveAspectRatio="xMinYMid slice"><use href="#gift-art"/></svg>
+                  <span class="stock-tag">На складе · 142 шт.</span>
+                </div>
+                <div class="listing-details">
+                  <span>Игры / Подарочные карты</span>
+                  <strong>Подарочная карта Steam</strong>
+                  <div class="listing-price">659 ₽
+                    <span class="net-tag"><img src="assets/icon.png" alt="" width="20" height="20">Чистыми 500,15 ₽</span>
+                  </div>
+                  <div class="listing-seller">
+                    <span class="market-avatar">N</span>
+                    <div>nova_shop<small>★ 5,0 · 128 отзывов</small></div>
+                    <span class="delivery-tag">Автовыдача</span>
+                  </div>
+                  <div class="listing-action">Редактировать лот</div>
+                </div>
+              </div>
+            </div>
+            <input class="compare-range" type="range" aria-label="Доля исходного интерфейса Playerok" aria-describedby="compare-caption" min="0" max="100" value="50" step="1">
+            <span class="compare-handle" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg>
+            </span>
+          </div>
+          <figcaption id="compare-caption">Иллюстрация одного лота. Справа видны чистая прибыль, остаток ключей и статус автовыдачи.</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <!-- ИНТЕРАКТИВНАЯ ПЕСОЧНИЦА «ПРОВЕРИТЬ В ЧАТЕ» -->
     <section id="demo" class="section">
       <div class="container">
@@ -616,6 +731,118 @@
       </div>
     </section>
 
+    <section id="profit-calc" class="section" aria-labelledby="profit-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Калькулятор «Под прибыль»</span>
+          <h2 class="section-title" id="profit-title">За сколько выставить лот?</h2>
+          <p class="section-desc">Задайте желаемую прибыль. SellerFlow учтёт закупку, буст, комиссию Playerok и вывод денег.</p>
+        </div>
+        <div class="profit-calc glass-card" data-profit-calc>
+          <form class="calc-controls" autocomplete="off">
+            <div class="calc-summary" aria-hidden="true">
+              <span>Цена лота <b data-summary="price">659 ₽</b></span>
+              <span>Окупаемость <b data-summary="payback">1 заказ</b></span>
+              <span>Экономия <b data-summary="hours">2 ч</b></span>
+            </div>
+            <div class="calc-field">
+              <div class="calc-field-head">
+                <label for="calc-target">Хочу чистыми с заказа</label>
+                <span class="calc-value"><input id="calc-target" name="target" inputmode="decimal" value="500" autocomplete="off" spellcheck="false">₽</span>
+              </div>
+              <input type="range" min="0" max="2000" step="1" value="500" aria-label="Хочу чистыми с заказа" data-range="target">
+            </div>
+            <div class="calc-field">
+              <div class="calc-field-head">
+                <label for="calc-cost">Закупка</label>
+                <span class="calc-value"><input id="calc-cost" name="cost" inputmode="decimal" value="0" autocomplete="off" spellcheck="false">₽</span>
+              </div>
+              <input type="range" min="0" max="5000" step="1" value="0" aria-label="Закупка" data-range="cost">
+            </div>
+            <div class="calc-field">
+              <div class="calc-field-head">
+                <label for="calc-boost">Буст</label>
+                <span class="calc-value"><input id="calc-boost" name="boost" inputmode="decimal" value="0" autocomplete="off" spellcheck="false">₽</span>
+              </div>
+              <input type="range" min="0" max="100" step="1" value="0" aria-label="Буст" data-range="boost">
+            </div>
+            <div class="boost-presets" role="group" aria-label="Быстрый выбор буста">
+              <button type="button" data-boost="0" aria-pressed="true">0 ₽</button>
+              <button type="button" data-boost="9" aria-pressed="false">9 ₽</button>
+              <button type="button" data-boost="19" aria-pressed="false">19 ₽</button>
+              <button type="button" data-boost="25" aria-pressed="false">25 ₽</button>
+            </div>
+            <fieldset>
+              <legend>Комиссия Playerok</legend>
+              <div class="calc-options">
+                <label><input type="radio" name="fee" value="10"><span>10%</span></label>
+                <label><input type="radio" name="fee" value="15" checked><span>15%</span></label>
+                <label><input type="radio" name="fee" value="18"><span>18%</span></label>
+                <label><input type="radio" name="fee" value="20"><span>20%</span></label>
+              </div>
+            </fieldset>
+            <div class="calc-method">
+              <fieldset>
+                <legend>Способ вывода</legend>
+                <div class="calc-options">
+                  <label><input type="radio" name="payout" value="sbp" checked><span>СБП</span></label>
+                  <label><input type="radio" name="payout" value="card_ru"><span>Карта РФ</span></label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>Режим вывода</legend>
+                <div class="calc-options">
+                  <label><input type="radio" name="mode" value="single" checked><span>Разовый</span></label>
+                  <label><input type="radio" name="mode" value="batch"><span>Пакетный</span></label>
+                </div>
+              </fieldset>
+            </div>
+            <p class="calc-fine" data-fee-note>6% от баланса, минимум 60 ₽ за вывод.</p>
+            <div class="calc-field">
+              <div class="calc-field-head">
+                <label for="calc-orders">Заказов в месяц</label>
+                <span class="calc-value"><input id="calc-orders" name="orders" inputmode="numeric" value="60" autocomplete="off" spellcheck="false">шт.</span>
+              </div>
+              <input type="range" min="0" max="300" step="1" value="60" aria-label="Заказов в месяц" data-range="orders">
+            </div>
+            <label class="calc-minutes">Экономия на одном заказе
+              <span class="calc-value"><input name="minutes" inputmode="decimal" value="2" aria-label="Оценка экономии в минутах на заказ">мин</span>
+            </label>
+            <p class="calc-fine">Укажите, сколько минут у вас обычно занимают выдача ключа и ответ покупателю.</p>
+            <p class="calc-error" role="alert" hidden></p>
+          </form>
+
+          <div class="calc-result">
+            <div class="calc-main">
+              <span>Цена лота</span>
+              <strong data-result="price" aria-hidden="true">659 ₽</strong>
+              <button class="icon-btn" type="button" data-copy-price title="Скопировать цену" aria-label="Скопировать цену лота">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 15H3V6q0-3 3-3h9v1"/></svg>
+              </button>
+            </div>
+            <dl class="calc-rows">
+              <div><dt>Комиссия Playerok</dt><dd data-result="fee">−99 ₽</dd></div>
+              <div><dt>На баланс Playerok</dt><dd data-result="balance">560 ₽</dd></div>
+              <div><dt>Вывод <span data-payout-name>СБП</span></dt><dd data-result="withdraw">−60 ₽</dd></div>
+              <div><dt>Закупка и буст</dt><dd data-result="expenses">0 ₽</dd></div>
+              <div class="calc-net"><dt>Чистая прибыль <span data-result="margin">76%</span></dt><dd data-result="net">500 ₽</dd></div>
+            </dl>
+            <div class="pro-estimate">
+              <h3><img src="assets/icon.png" width="22" height="22" alt="">Окупаемость Pro <span>149 ₽ / 30 дней</span></h3>
+              <dl>
+                <div><dt>Чтобы покрыть Pro</dt><dd data-result="payback">1 заказ</dd></div>
+                <div><dt>Экономия за месяц</dt><dd data-result="hours">2 ч</dd></div>
+              </dl>
+              <p>Прибыль за месяц с учётом Pro <strong data-result="month">29 860 ₽</strong></p>
+            </div>
+            <p class="calc-fine">Для одинаковых заказов считаем прибыль до округления и вычитаем 149 ₽ раз в месяц. Цена ключа на FunPay зависит от способа оплаты.</p>
+            <a class="btn btn--primary btn--block" href="#install">Попробовать Pro бесплатно 7 дней <span aria-hidden="true">→</span></a>
+            <output class="sr-only" aria-live="polite" aria-atomic="true"></output>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- СРАВНЕНИЕ FREE VS PRO -->
     <section id="pricing" class="section">
       <div class="container">
@@ -643,31 +870,39 @@
             </div>
 
             <ul class="check-list">
-              <li>Аналитика чистой прибыли (GraphQL-история, холд, СБП-вывод, закупка, буст, трекер целей, Heatmap, экспорт CSV, топ товаров и покупателей)</li>
-              <li>Калькулятор прибыли на сайте, защита цены при создании лота и подсказка «чистыми на руки» на карточках</li>
-              <li>Панель быстрых шаблонов в чате в 1 клик с переменными <code class="inline-code">{buyer}</code>, <code class="inline-code">{item}</code>, <code class="inline-code">{price}</code></li>
-              <li>Бейджи постоянных клиентов в списке диалогов и окне чата</li>
-              <li>Базовые темы и анимации, 4 стиля системных пуш-уведомлений</li>
+              <li><strong>Чистая прибыль.</strong> Учитывайте вывод через СБП, закупку и расходы на буст.</li>
+              <li><strong>История заказов.</strong> Загружайте продажи через GraphQL и следите за деньгами в холде.</li>
+              <li><strong>Цели и тепловая карта.</strong> Смотрите, в какие дни и часы покупают чаще.</li>
+              <li><strong>Отчёты.</strong> Изучайте топ товаров и покупателей, выгружайте данные в CSV.</li>
+              <li><strong>Расчёт цены.</strong> Проверяйте прибыль на карточках лотов и получайте предупреждения о продаже в минус.</li>
+              <li><strong>Шаблоны в чате.</strong> Вставляйте ответы в один клик с переменными <code class="inline-code">{buyer}</code>, <code class="inline-code">{item}</code>, <code class="inline-code">{price}</code>.</li>
+              <li><strong>Постоянные покупатели.</strong> Узнавайте их по бейджу в списке диалогов и в чате.</li>
+              <li><strong>Оформление.</strong> Базовые темы, анимации и четыре стиля системных уведомлений.</li>
             </ul>
 
             <div class="pricing-card__footer">
+              <a href="#profit-calc" class="plan-example">
+                <strong>500 ₽ чистыми → лот за 659 ₽</strong>
+                <span>Playerok 15%, разовый вывод СБП, без затрат.</span>
+                <span>Рассчитать свою цену ↑</span>
+              </a>
               <a href="#install" class="btn btn--glass btn--block">Установить бесплатно</a>
             </div>
           </article>
 
           <!-- PRO -->
           <article class="pricing-card glass-card pricing-card--pro">
-            <div class="pricing-ribbon">7 дней бесплатно без карты</div>
+            <span class="pro-beam" aria-hidden="true"></span>
             <div class="pricing-card__head">
               <div class="pricing-card__title-row">
                 <h3>SellerFlow Pro</h3>
-                <span class="tag tag--pro">Автоматизация</span>
+                <span class="tag tag--pro">7 дней без карты</span>
               </div>
               <div class="pricing-price">
                 <span class="pricing-amount mono">149 ₽</span>
                 <span class="pricing-period">/мес · 30 дней по ключу</span>
               </div>
-              <p class="pricing-note">Все функции Free и «Разведка продавца». Для автовыдачи и автоподнятия нужны открытый браузер, активная сессия Playerok и интернет.</p>
+              <p class="pricing-note">Всё из Free и автоматизация. Для работы в фоне нужны открытый браузер, активная сессия Playerok и интернет.</p>
             </div>
 
             <ul class="check-list check-list--pro">
@@ -682,6 +917,7 @@
             </ul>
 
             <div class="pricing-card__footer">
+              <a class="pricing-payback" href="#profit-calc"><span class="pricing-ribbon">Окупается с 1 заказа</span> при прибыли от 149 ₽ за заказ</a>
               <p class="pricing-hint">
                 Полученный ключ введите вручную в разделе «Подписка Pro». Валюта и комиссия зависят от способа оплаты на FunPay. Проверьте итоговую сумму перед оплатой.
               </p>
@@ -973,6 +1209,9 @@
         <a href="downloads/sellerflow-chrome-v2.0.1.zip" download="sellerflow-chrome-v2.0.1.zip" data-open-modal="chrome-install"><span class="desktop-label">Chromium ZIP (v2.0.1)</span><span class="mobile-label">ZIP для ПК</span></a>
         <a href="https://addons.mozilla.org/addon/sellerflow/" target="_blank" rel="noopener noreferrer" data-firefox-link>Firefox AMO</a>
         <a href="https://funpay.com/lots/offer?id=84923999" target="_blank" rel="noopener noreferrer">Купить Pro (FunPay)</a>
+        <a class="telegram-link" href="https://t.me/sellerflow_ext" target="_blank" rel="noopener noreferrer">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#telegram-plane"/></svg>Telegram
+        </a>
         <button type="button" class="footer-link-btn" data-copy-link>Скопировать ссылку</button>
       </div>
 
@@ -1003,6 +1242,10 @@
         </p>
 
         <div data-modal-steps></div>
+        <a class="telegram-link" href="https://t.me/sellerflow_ext" target="_blank" rel="noopener noreferrer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#telegram-plane"/></svg>
+          Обновления SellerFlow в Telegram ↗
+        </a>
       </div>
 
       <div class="modal-footer">
